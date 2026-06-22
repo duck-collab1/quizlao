@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quiz Lao HMU – Đề Thi Chính Thức</title>
+<style>
+:root{--g:#1a6e3c;--gl:#e8f5ee;--gm:#2e9e58;--r:#c0392b;--rl:#fdecea;--y:#f39c12;--yl:#fef9e7;--bg:#f4f6f8;--bd:#d0ddd4;--tx:#1c2b1e;--mu:#5a6a5e;--wh:#fff;--ra:10px;--sh:0 2px 12px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+header{background:linear-gradient(135deg,var(--g),var(--gm));color:#fff;padding:20px 16px 14px;text-align:center}
+header h1{font-size:1.35rem;font-weight:700;margin-bottom:4px}
+header p{font-size:.82rem;opacity:.88}
+#bar{background:#fff;border-bottom:1px solid var(--bd);padding:9px 14px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px}
+#pl{font-size:.78rem;color:var(--mu);white-space:nowrap}
+#pb{flex:1;background:var(--bd);border-radius:99px;height:8px;overflow:hidden}
+#pf{background:linear-gradient(90deg,var(--g),var(--gm));height:100%;border-radius:99px;transition:width .4s}
+#sc{background:var(--gl);color:var(--g);border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:700;white-space:nowrap}
+#tabs{background:#fff;border-bottom:1px solid var(--bd);padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;cursor:pointer;padding:8px 10px;font-size:.76rem;color:var(--mu);border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.tab.on{color:var(--g);border-color:var(--g);font-weight:700}.tab:hover{color:var(--g)}
+main{max-width:820px;margin:18px auto;padding:0 12px 60px}
+.ch{display:none}.ch.on{display:block}
+.ch-h{font-size:.98rem;font-weight:700;color:var(--g);margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--gl)}
+.card{background:#fff;border:1.5px solid var(--bd);border-radius:var(--ra);padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh);transition:border-color .2s}
+.card.ok{border-color:var(--g);background:var(--gl)}.card.no{border-color:var(--r);background:var(--rl)}
+.qm{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.qn{background:var(--g);color:#fff;border-radius:50%;width:23px;height:23px;display:flex;align-items:center;justify-content:center;font-size:.73rem;font-weight:700;flex-shrink:0}
+.qt{font-size:.7rem;padding:2px 7px;border-radius:99px;background:var(--gl);color:var(--g)}
+.qt.m{background:#e8f0fe;color:#1a56db}.qt.t{background:var(--yl);color:var(--y)}
+.qq{font-size:.93rem;font-weight:600;line-height:1.5;margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.ob{display:flex;align-items:flex-start;gap:8px;background:var(--bg);border:1.5px solid var(--bd);border-radius:8px;padding:8px 11px;cursor:pointer;text-align:left;font-size:.86rem;transition:background .15s,border-color .15s;line-height:1.45}
+.ob:hover:not(:disabled){background:var(--gl);border-color:var(--gm)}
+.ob .l{font-weight:700;color:var(--g);min-width:17px;margin-top:1px;flex-shrink:0}
+.ob.C{background:#d4edda;border-color:#28a745;color:#155724}
+.ob.W{background:#f8d7da;border-color:#dc3545;color:#721c24}
+.ob:disabled{cursor:default}
+.cw{display:flex;flex-direction:column;gap:6px}
+.ci{display:flex;align-items:flex-start;gap:8px;background:var(--bg);border:1.5px solid var(--bd);border-radius:8px;padding:8px 11px;cursor:pointer;font-size:.86rem;line-height:1.45;user-select:none;transition:background .15s}
+.ci:hover{background:var(--gl);border-color:var(--gm)}
+.ci .l{font-weight:700;color:var(--g);min-width:17px;flex-shrink:0}
+.ci input{width:15px;height:15px;margin-top:2px;flex-shrink:0;accent-color:var(--g)}
+.ci.C{background:#d4edda;border-color:#28a745;color:#155724}
+.ci.W{background:#f8d7da;border-color:#dc3545;color:#721c24}
+.ci.D{cursor:default;pointer-events:none}
+.sbm{margin-top:9px;background:var(--g);color:#fff;border:none;border-radius:7px;padding:7px 18px;font-size:.85rem;cursor:pointer;font-weight:600}
+.sbm:hover:not(:disabled){background:var(--gm)}.sbm:disabled{background:var(--mu);cursor:default}
+.tfw{display:flex;gap:9px;flex-wrap:wrap;margin-top:3px}
+.tb{padding:8px 24px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);cursor:pointer;font-size:.88rem;font-weight:600;transition:background .15s}
+.tb:hover:not(:disabled){background:var(--gl);border-color:var(--gm)}
+.tb.C{background:#d4edda;border-color:#28a745;color:#155724}
+.tb.W{background:#f8d7da;border-color:#dc3545;color:#721c24}
+.tb:disabled{cursor:default}
+.fb{margin-top:9px;padding:8px 12px;border-radius:8px;font-size:.84rem;line-height:1.5;display:none}
+.fb.show{display:block}.fb.ok{background:#d4edda;color:#155724}.fb.no{background:#f8d7da;color:#721c24}
+#foot{text-align:center;margin-top:22px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.ab{padding:9px 22px;border-radius:8px;font-size:.86rem;cursor:pointer;border:none;font-weight:600}
+.ab:hover{opacity:.88}.rs{background:var(--g);color:#fff}.re{background:var(--gm);color:#fff}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center}
+#ov.open{display:flex}
+#rb{background:#fff;border-radius:14px;padding:28px 24px;max-width:380px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.18)}
+#re{font-size:2.8rem;margin-bottom:7px}#rt{font-size:1.15rem;font-weight:700;margin-bottom:7px;color:var(--g)}
+#rd{font-size:.92rem;color:var(--mu);margin-bottom:18px}
+#rc{padding:9px 26px;background:var(--g);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600}
+@media(max-width:520px){header h1{font-size:1.1rem}.qq{font-size:.88rem}.ob,.ci{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Test Lao HMU – Bộ môn Lao &amp; Bệnh Phổi ĐHYHN</h1>
+  <p>Đề thi chính thức có đáp án · Giải thích chi tiết từng câu</p>
+</header>
+<div id="bar"><span id="pl">0/0</span><div id="pb"><div id="pf" style="width:0%"></div></div><span id="sc">0 đ</span></div>
+<div id="tabs"></div>
+<main id="main"></main>
+<div id="foot">
+  <button class="ab rs" onclick="resetAll()">🔄 Làm lại</button>
+  <button class="ab re" onclick="showRes()">📊 Kết quả</button>
+</div>
+<div id="ov"><div id="rb"><div id="re"></div><div id="rt"></div><div id="rd"></div><button id="rc" onclick="document.getElementById('ov').classList.remove('open')">Đóng</button></div></div>
+<script>
+const C=[
+{t:"1. Tổng Quan",q:[
+{y:"multi",q:"Câu nào ĐÚNG về bệnh lao?",o:["a. Bệnh lao là bệnh có thể tự khỏi","b. Bệnh lao có thể điều trị bằng thuốc đông y","c. Thời gian điều trị tương tự bệnh nhiễm trùng thông thường, 1-2 tuần","d. Thuốc điều trị bệnh lao được cấp miễn phí","e. Thuốc điều trị bệnh lao rất ít tác dụng phụ","f. Có thể điều trị khỏi hoàn toàn bệnh lao"],c:[3,5],x:"d, f đúng. Thuốc lao được cấp MIỄN PHÍ qua CTCLQG và bệnh lao CÓ THỂ CHỮA KHỎI HOÀN TOÀN nếu điều trị đúng nguyên tắc. Các đáp án còn lại sai."},
+{y:"multi",q:"BN nam 50 tuổi, tiền sử lao phổi 3 năm trước không rõ kết quả, viêm gan B chức năng gan ổn định. Nhận xét nào ĐÚNG?",o:["a. Sử dụng phác đồ điều trị lần đầu","b. Sử dụng phác đồ điều trị lại","c. Không sử dụng các thuốc gây độc tế bào gan","d. Theo dõi đánh giá chức năng gan","e. Bổ sung thêm một số thuốc lao hàng hai để điều trị"],c:[1,3],x:"b, d đúng. Tiền sử điều trị lao → phác đồ điều trị LẠI. Có viêm gan B → cần theo dõi chức năng gan định kỳ. Các thuốc gây độc gan (R,H,Z) vẫn dùng được khi chức năng gan ổn định."},
+{y:"single",q:"BN nam 45 tuổi, lao phổi mới AFB(+). Phác đồ điều trị PHÙ HỢP NHẤT?",o:["A. Phác đồ I: 2RHZE/4RHE hoặc 2RHZS/4RHE","B. Phác đồ II: 2SRHZE/1RHZE/5RHE hoặc 2SRHZE/1RHZE/5R3H3E3","C. Phác đồ III: 2RHZE/10RHE hoặc 2RHZE/10RH"],c:0,x:"A đúng. Lao phổi MỚI AFB(+) người lớn → Phác đồ I (2RHZE/4RHE). Phác đồ II dành cho điều trị lại (tái phát, thất bại). Phác đồ III cho lao màng não, xương khớp."},
+{y:"multi",q:"Sau 1 tháng điều trị, BN xuất hiện nhìn kém, khó phân biệt màu sắc. Xử trí?",o:["a. Tiếp tục dùng thuốc","b. Gửi BN đi khám mắt","c. Ngừng tất cả thuốc lao","d. Ngừng thuốc có nguy cơ gây ra hiện tượng trên"],c:[1,3],x:"b, d đúng. Nhìn kém + khó phân biệt màu sắc → tác dụng phụ ETHAMBUTOL và ISONIAZID (viêm thần kinh thị giác). Xử trí: Ngừng thuốc có nguy cơ (E và H) + khám mắt chuyên khoa. KHÔNG ngừng tất cả thuốc."},
+{y:"single",q:"Cháu bé sau tiêm chủng 2 tháng, xuất hiện hạch 1×1cm hố nách trái. Chỉ định HỢP LÝ NHẤT?",o:["A. Chọc hút hạch làm xét nghiệm","B. Bóc hạch làm mô bệnh học","C. Điều trị kháng sinh toàn thân","D. Điều trị lao sớm","E. Theo dõi tiếp"],c:4,x:"E đúng. Hạch nách sau tiêm BCG 2 tháng là PHẢN ỨNG BÌNH THƯỜNG. Hạch 1×1cm, không đau, không đỏ → theo dõi tiếp, chỉ can thiệp khi hạch >2cm hoặc nhuyễn hóa."},
+{y:"tf",q:"Vi khuẩn lao có 2 chu kỳ gây bệnh (nhiễm lao và bệnh lao).",c:true,x:"ĐÚNG. Theo Ranke cổ điển là 3 giai đoạn; ngày nay được đơn giản hóa thành 2 chu kỳ: Nhiễm lao (infection) và Bệnh lao (disease)."},
+{y:"single",q:"Đặc điểm lâm sàng KHÔNG phải dấu hiệu chỉ điểm cần khám phát hiện lao ở người nhiễm HIV?",o:["a. Đau ngực","b. Ho dai dẳng","c. Sốt","d. Ra mồ hôi"],c:0,x:"a đúng. 4 dấu hiệu chỉ điểm ở người nhiễm HIV: HO – SỐT – SÚT CÂN – RA MỒ HÔI ĐÊM (>2 tuần). ĐAU NGỰC không thuộc nhóm này."},
+{y:"single",q:"Mục tiêu năm 2020, tỷ lệ lao mới mắc ở Việt Nam giảm xuống dưới bao nhiêu/100.000 dân?",o:["A. 100/100.000","B. 115/100.000","C. 131/100.000","D. 150/100.000"],c:2,x:"C đúng. Mục tiêu CTCLQG đến 2020: giảm số người mắc lao xuống dưới 131/100.000 người dân."},
+{y:"single",q:"Tỷ lệ nhiễm lao trên thế giới (đã từng nhiễm) ước tính khoảng?",o:["A. 1/5 dân số","B. 1/4 dân số","C. 1/3 dân số","D. 1/2 dân số"],c:2,x:"C đúng. WHO ước tính khoảng 1/3 dân số thế giới đã từng nhiễm lao (mang vi khuẩn lao tiềm ẩn)."},
+{y:"single",q:"Theo chuẩn, xét nghiệm AFB đờm dương tính ít nhất mấy mẫu để chẩn đoán lao phổi AFB(+)?",o:["A. 1 mẫu","B. 2 mẫu","C. 3 mẫu","D. 4 mẫu"],c:0,x:"A đúng. Theo CTCLQG cập nhật: chỉ cần ÍT NHẤT 1 mẫu đờm AFB(+) + Xquang nghi lao = đủ chẩn đoán."},
+{y:"single",q:"Chẩn đoán bệnh lao khi nào?",o:["A. 2 mẫu AFB(+) + triệu chứng lâm sàng","B. 2 mẫu AFB(+) + Xquang","C. 2 mẫu AFB(+) + cấy dương tính","D. 1 mẫu AFB(+) + triệu chứng lâm sàng"],c:0,x:"A đúng theo đề HMU (có thể đề cũ yêu cầu 2 mẫu). 1 mẫu AFB(+) + Xquang nghi lao là tiêu chuẩn hiện nay theo WHO và CTCLQG cập nhật."},
+{y:"multi",q:"Đặc điểm vi khuẩn lao nào ĐÚNG? (B, C, D đúng – A và E sai)",o:["A. 45°C bị bất hoạt","B. 100°C tồn tại 10 phút","C. Cồn 90° tồn tại 3 phút","D. Điều kiện tự nhiên tồn tại 3-4 tháng","E. Ánh sáng mặt trời bị giết trong 2 giờ"],c:[1,2,3],x:"B, C, D đúng. (A sai: ở 42°C vi khuẩn ngừng phát triển – không phải 45°C; ở 100°C chết sau 10 phút). (E sai: ánh sáng mặt trời trực tiếp giết trong 1-1,5 giờ, không phải 2 giờ)."},
+{y:"multi",q:"Đặc điểm của bệnh lao: câu nào ĐÚNG?",o:["A. Là bệnh truyền nhiễm","B. Là bệnh xã hội","C. Là bệnh có 2 giai đoạn","D. Có thể chữa khỏi hoàn toàn không để lại di chứng"],c:[0,1,2,3],x:"A, B, C, D đều đúng. Lao là bệnh TRUYỀN NHIỄM, BỆNH XÃ HỘI, có 2 GIAI ĐOẠN (nhiễm lao và bệnh lao), và CÓ THỂ CHỮA KHỎI HOÀN TOÀN nếu phát hiện sớm và điều trị đúng."},
+{y:"tf",q:"Vi khuẩn lao có khả năng kháng thuốc.",c:true,x:"ĐÚNG. Vi khuẩn lao có khả năng tự đột biến kháng thuốc. Đây là lý do tại sao phải phối hợp nhiều thuốc và điều trị đủ thời gian."},
+{y:"multi",q:"Yếu tố nào dễ làm người mắc bệnh lao?",o:["A. Đái tháo đường","B. Bệnh bụi phổi","C. Suy dinh dưỡng","D. HIV/AIDS"],c:[0,1,2,3],x:"A, B, C, D đều đúng. Đây là 4 yếu tố nguy cơ mắc lao quan trọng nhất, đều làm suy giảm sức đề kháng cơ thể."},
+{y:"single",q:"Ho ra máu ở Việt Nam, nguyên nhân gặp nhiều nhất là?",o:["A. Lao phổi","B. Giãn phế quản","C. Ung thư phổi","D. Viêm phổi"],c:0,x:"A đúng. Ở các nước có tỷ lệ lao cao như Việt Nam, LAO PHỔI là nguyên nhân hàng đầu gây ho ra máu."},
+{y:"single",q:"Tiêm vaccin BCG cho trẻ khi nào?",o:["A. Trẻ đang bị lao","B. Trẻ chưa bị nhiễm lao","C. Trẻ HIV","D. Trẻ đã nhiễm lao"],c:1,x:"B đúng. BCG chỉ tiêm cho trẻ CHƯA NHIỄM LAO. Không tiêm cho trẻ đang bị lao hoặc HIV có triệu chứng."},
+{y:"multi",q:"Đặc điểm lao người già?",o:["A. Thường chủ yếu từ các tổn thương cũ tái hoạt động","B. Phát hiện bệnh muộn","C. Khả năng dung nạp thuốc lao kém","D. Phát hiện sớm"],c:[0,1,2],x:"A, B, C đúng. Lao người già: vi khuẩn từ tổn thương cũ tái triển là chính; triệu chứng không điển hình dễ bỏ sót; chức năng gan thận suy giảm nên dung nạp thuốc kém."},
+{y:"multi",q:"Điều trị dự phòng lao cho những người nào?",o:["A. Trẻ em <5 tuổi tiếp xúc với nguồn lây","B. Bệnh nhân bị HIV","C. Bệnh nhân bị AIDS"],c:[0,1],x:"A, B đúng. Dự phòng lao bằng Isoniazid cho: (A) Trẻ <5 tuổi tiếp xúc hộ gia đình với lao phổi AFB(+); (B) Người nhiễm HIV không mắc lao hoạt động. AIDS giai đoạn nặng cần đánh giá thêm."}
+]},
+
+{t:"2. Đặc Điểm Bệnh Lao",q:[
+{y:"single",q:"Bệnh lao là bệnh:",o:["A. Không lây","B. Lây từ người bệnh sang người lành","C. Do cơ thể suy kiệt","D. Do di truyền"],c:1,x:"B đúng. Lao là BỆNH TRUYỀN NHIỄM, lây từ người bệnh sang người lành chủ yếu qua đường hô hấp."},
+{y:"single",q:"Vi khuẩn lao chủ yếu xâm nhập gây bệnh bằng đường nào?",o:["A. Đường hô hấp","B. Đường tiêu hoá","C. Đường da niêm mạc","D. Đường tiết niệu"],c:0,x:"A đúng. ĐƯỜNG HÔ HẤP là đường quan trọng nhất. Người bệnh ho/hắt hơi bắn hạt nhỏ mang vi khuẩn lơ lửng trong không khí."},
+{y:"single",q:"'Thời gian nguy hiểm của nguồn lây' lao là thời gian:",o:["A. Từ vi khuẩn vào cơ thể đến khi có triệu chứng","B. Từ khi có triệu chứng đến khi được phát hiện và điều trị","C. Đã điều trị hết giai đoạn tấn công","D. Đã điều trị khỏi"],c:1,x:"B đúng. Từ khi NGƯỜI BỆNH CÓ TRIỆU CHỨNG (ho khạc đờm) đến khi ĐƯỢC PHÁT HIỆN VÀ ĐIỀU TRỊ. Thời gian này càng dài, nguy cơ lây nhiễm càng cao."},
+{y:"single",q:"Cơ thể bị NHIỄM LAO khi:",o:["A. Vi khuẩn xâm nhập làm chuyển Mantoux (-) → (+)","B. Mantoux (-) → (+) + biểu hiện lâm sàng","C. Mantoux (-) → (+) + tổn thương Xquang","D. Mantoux (-) → (+) + lâm sàng + Xquang"],c:0,x:"A đúng. NHIỄM LAO chỉ cần: vi khuẩn vào cơ thể → Mantoux chuyển từ âm sang dương. CHƯA CẦN có lâm sàng hay Xquang bất thường."},
+{y:"single",q:"Bệnh nào dễ bị bệnh lao NHẤT?",o:["A. Cao huyết áp","B. Có HIV/AIDS","C. Viêm ruột thừa","D. Viêm thận"],c:1,x:"B đúng. HIV/AIDS phá hủy TCD4 → suy giảm miễn dịch → nguy cơ mắc lao tăng 10-30 lần. Đây là yếu tố nguy cơ QUAN TRỌNG NHẤT."},
+{y:"single",q:"Phụ nữ tuổi sinh đẻ, thời gian nào dễ bị lao NHẤT?",o:["A. Khi không có thai","B. 3 tháng đầu thai kỳ và sau đẻ","C. 3 tháng cuối thai kỳ","D. Cả 9 tháng mang thai"],c:1,x:"B đúng. Lao dễ phát sinh trong 3 THÁNG ĐẦU THAI KỲ VÀ SAU ĐẺ do thay đổi nội tiết và suy giảm miễn dịch sinh lý."},
+{y:"single",q:"Trẻ em tiêm BCG vaccine có thể phòng được:",o:["A. Nhiễm lao","B. Lao phổi","C. Lao kê, lao màng não","D. Lao màng phổi"],c:2,x:"C đúng. BCG có hiệu quả chủ yếu phòng LAO KÊ và LAO MÀNG NÃO (thể nặng ở trẻ em). Không bảo vệ hoàn toàn khỏi lao phổi người lớn."},
+{y:"single",q:"Tuberculin là:",o:["A. Chất chiết xuất từ môi trường nuôi cấy vi khuẩn lao","B. Thành phần cấu tạo vi khuẩn lao","C. Chất Protid tinh khiết","D. Chất Glucid từ vi khuẩn lao"],c:0,x:"A đúng. Tuberculin là CHẤT CHIẾT XUẤT từ môi trường nuôi cấy vi khuẩn lao, gồm hỗn hợp protid, polysaccharid, lipid."},
+{y:"single",q:"Phản ứng Mantoux là kỹ thuật:",o:["A. Rạch da","B. Tiêm trong da","C. Tiêm dưới da","D. Tiêm bắp thịt"],c:1,x:"B đúng. Mantoux là kỹ thuật TIÊM TRONG DA, tiêm 0,1 ml Tuberculin vào mặt trước ngoài cẳng tay."},
+{y:"single",q:"Thời gian đọc kết quả phản ứng Mantoux:",o:["A. Sau 12 giờ","B. Sau 24 giờ","C. Sau 36 giờ","D. Sau 48–72 giờ"],c:3,x:"D đúng. Phản ứng quá mẫn muộn type IV → đọc kết quả sau 48–72 GIỜ (tốt nhất 72 giờ)."},
+{y:"single",q:"Đường kính phản ứng Mantoux ở người HIV(+), từ bao nhiêu mm là dương tính?",o:["A. ≥2 mm","B. ≥5 mm","C. ≥10 mm","D. ≥15 mm"],c:1,x:"B đúng. Ở người HIV(+): ≥5 mm là dương tính (thấp hơn người bình thường ≥10 mm vì HIV làm suy giảm đáp ứng miễn dịch)."},
+{y:"multi",q:"Khi phản ứng Mantoux dương tính, chứng tỏ người đó:",o:["A. Đã nhiễm lao","B. Có nguy cơ bị bệnh lao","C. Đã bị bệnh lao","D. Đã được tiêm BCG vaccine"],c:[0,3],x:"A, D đúng. Mantoux(+) có thể do: (A) đã NHIỄM LAO, hoặc (D) đã TIÊM BCG. KHÔNG đồng nghĩa với đang bị bệnh lao hoạt động."},
+{y:"single",q:"Phác đồ chữa bệnh lao phổi thất bại, tái phát là:",o:["A. 2SRHZ/6HE","B. 2SRHZE/1RHZE/5R3H3E3","C. 2RHZ/4RH","D. 2RHZ/6RH"],c:1,x:"B đúng. Lao phổi TÁI PHÁT/THẤT BẠI → phác đồ điều trị LẠI: 2SRHZE/1RHZE/5R3H3E3."},
+{y:"multi",q:"Những trẻ em nào dễ bị bệnh lao?",o:["A. Không tiếp xúc với nguồn lây","B. Tiếp xúc với nguồn lây","C. Đã tiêm phòng BCG","D. Còi xương, suy dinh dưỡng"],c:[1,3],x:"B, D đúng. Trẻ tiếp xúc trực tiếp với nguồn lây và trẻ còi xương/suy dinh dưỡng dễ mắc lao nhất."},
+{y:"multi",q:"Các quốc gia có tỷ lệ bệnh lao cao:",o:["A. Các nước công nghiệp phát triển","B. Các nước đang phát triển","C. Các nước có chiến tranh kéo dài","D. Các nước không có chiến tranh"],c:[1,2],x:"B, C đúng. Tỷ lệ lao cao gặp ở các nước đang phát triển (điều kiện sống thấp, y tế yếu) và các nước có chiến tranh kéo dài (thiếu thốn, suy dinh dưỡng)."}
+]},
+
+{t:"3. Lao Sơ Nhiễm",q:[
+{y:"single",q:"Vi khuẩn lao gây bệnh lao sơ nhiễm chủ yếu là:",o:["A. Vi khuẩn lao chim","B. Vi khuẩn lao người","C. Vi khuẩn lao bò","D. Vi khuẩn kháng cồn kháng acid không điển hình"],c:1,x:"B đúng. Lao sơ nhiễm chủ yếu do VI KHUẨN LAO NGƯỜI (M. tuberculosis hominis) gây ra."},
+{y:"single",q:"Lứa tuổi hay mắc bệnh lao sơ nhiễm ở các nước có bệnh lao nặng nề:",o:["A. 1 đến 5 tuổi","B. 8 đến 12 tuổi","C. 12 đến 15 tuổi","D. 16 đến 25 tuổi"],c:0,x:"A đúng. Ở nước có tỷ lệ lao cao, trẻ bị nhiễm sớm. Lứa tuổi 1–5 tuổi hay mắc nhất vì miễn dịch chưa hoàn thiện."},
+{y:"single",q:"Nguồn lây nguy hiểm nhất để gây lao sơ nhiễm là:",o:["A. Lao phổi AFB âm tính","B. Lao phổi AFB dương tính","C. Lao màng phổi","D. Lao hạch"],c:1,x:"B đúng. LAO PHỔI AFB(+) là NGUỒN LÂY NGUY HIỂM NHẤT. Vi khuẩn tìm thấy bằng soi kính trực tiếp gây lây nhiễm gấp 2-10 lần."},
+{y:"single",q:"Phức hợp sơ nhiễm ở phổi bao gồm:",o:["A. Ổ loét sơ nhiễm + mạch máu bị viêm + hạch khí phế quản","B. Ổ loét sơ nhiễm + mạch máu bị viêm + hạch bẹn","C. Ổ loét sơ nhiễm + đường bạch huyết viêm + hạch khí phế quản","D. Đám thâm nhiễm + đường bạch huyết viêm + hạch khí phế quản"],c:2,x:"C đúng. Phức hợp Ghon: Ổ LOÉT SƠ NHIỄM + ĐƯỜNG BẠCH HUYẾT VIÊM + HẠCH KHÍ PHẾ QUẢN. Chú ý: đường BẠCH HUYẾT (không phải mạch máu)."},
+{y:"single",q:"Hai triệu chứng đặc trưng ngoài phổi của lao sơ nhiễm là:",o:["A. Hồng ban nút và viêm kết mạc cấp tính","B. Hồng ban đa dạng và viêm kết - giác mạc phỏng nước","C. Hồng ban đa dạng và viêm kết mạc cấp tính","D. Hồng ban nút và viêm kết - giác mạc phỏng nước"],c:3,x:"D đúng. 2 triệu chứng ngoài phổi đặc trưng: HỒNG BAN NÚT (ở mặt trước cẳng chân) và VIÊM KẾT - GIÁC MẠC PHỎNG NƯỚC."},
+{y:"single",q:"Hình ảnh hay gặp NHẤT của lao sơ nhiễm trên phim chụp phổi chuẩn là:",o:["A. Phức hợp sơ nhiễm","B. Viêm rãnh liên thuỳ","C. Hạch khí phế quản to","D. Ổ loét sơ nhiễm"],c:2,x:"C đúng. Hình ảnh HAY GẶP NHẤT (50-60%) là HẠCH KHÍ PHẾ QUẢN TO. Phức hợp đầy đủ chỉ gặp 10-20%."},
+{y:"single",q:"Để phát hiện phức hợp sơ nhiễm ở phổi SỚM HƠN cần:",o:["A. Chụp phổi thẳng","B. Chụp phổi nghiêng","C. Chụp cắt lớp vi tính lồng ngực","D. Chụp phổi chếch"],c:2,x:"C đúng. CHỤP CẮT LỚP VI TÍNH (CT) cho phép phát hiện rõ hơn, số lượng hạch nhiều hơn, chi tiết tổn thương hơn so với Xquang thường."},
+{y:"single",q:"Trẻ LỚN bị lao sơ nhiễm phổi, tìm vi khuẩn lao trong:",o:["A. Dịch dạ dày","B. Đờm","C. Nước bọt","D. Máu"],c:1,x:"B đúng. Trẻ LỚN có thể khạc được ĐỜM → tìm AFB trong đờm. Trẻ NHỎ không khạc được → lấy DỊCH DẠ DÀY."},
+{y:"single",q:"Lao sơ nhiễm có đủ dấu hiệu lâm sàng, Xquang, chuyển phản ứng: phác đồ điều trị?",o:["A. 2SRHZ/6HE","B. 2RHZ/4RH","C. 2SRHZ/4RH","D. 2SRHZE/1RHZE/5R3H3E3"],c:1,x:"B đúng. Phác đồ A2: 2RHZ/4RH – dành cho lao trẻ em (kể cả lao sơ nhiễm có biểu hiện đầy đủ)."},
+{y:"single",q:"Prednisolon 1mg/kg/ngày chỉ định trong lao sơ nhiễm khi:",o:["A. Bệnh lây từ nguồn lây kháng thuốc","B. Lao hang sơ nhiễm","C. Những thể có hạch trung thất to","D. Chỉ chuyển phản ứng Mantoux"],c:2,x:"C đúng. Corticosteroid chỉ định khi HẠCH TRUNG THẤT TO gây chèn ép, nhằm giảm viêm, ngăn ngừa xẹp phổi."},
+{y:"multi",q:"Vi khuẩn lao xâm nhập gây lao sơ nhiễm bằng đường:",o:["A. Hô hấp","B. Tiêu hoá","C. Tuần hoàn","D. Xương khớp","E. Da và niêm mạc"],c:[0,1,4],x:"A, B, E đúng. 3 đường xâm nhập gây lao sơ nhiễm: (A) Hô hấp – quan trọng nhất; (B) Tiêu hóa → lao ruột; (E) Da và niêm mạc → lao da, lao mắt."},
+{y:"multi",q:"Khi hạch to chèn ép khí phế quản gây xẹp phổi, có triệu chứng:",o:["A. Khó thở","B. Nghe phổi có ran ẩm","C. Rì rào phế nang tăng","D. Nghe phổi có ran rít"],c:[0,3],x:"A, D đúng. Hạch chèn ép → hẹp phế quản → (A) Khó thở và (D) Ran rít/ran ngáy. KHÔNG có ran ẩm hay tăng rì rào phế nang."},
+{y:"multi",q:"Nếu không chẩn đoán điều trị kịp thời, lao sơ nhiễm phổi có biến chứng:",o:["A. Xẹp phổi","B. Lao hang sơ nhiễm","C. Viêm phổi","D. Lao kê"],c:[0,1,3],x:"A, B, D đúng. Biến chứng lao sơ nhiễm: (A) Xẹp phổi do hạch chèn ép; (B) Lao hang sơ nhiễm; (D) Lao kê – vi khuẩn lan theo đường máu. Viêm phổi thông thường không phải biến chứng đặc trưng."},
+{y:"single",q:"Đối với trẻ NHỎ bị lao sơ nhiễm phổi, tìm vi khuẩn lao trong:",o:["A. Dịch dạ dày","B. Đờm","C. Nước bọt","D. Máu"],c:0,x:"A đúng. Trẻ nhỏ không khạc được đờm → lấy DỊCH DẠ DÀY lúc đói (vi khuẩn từ đường hô hấp được nuốt xuống dạ dày qua đêm)."},
+{y:"single",q:"Tìm vi khuẩn lao bằng soi trực tiếp ở lao sơ nhiễm rất khó, cần dùng thêm phương pháp:",o:["A. PCR","B. CRP","C. ELISA","D. MGIT"],c:0,x:"A đúng. PCR (phản ứng chuỗi polymerase) có độ nhạy cao hơn soi trực tiếp, hữu ích khi soi âm tính mà vẫn nghi ngờ lao. CRP là protein phản ứng C – xét nghiệm viêm không đặc hiệu."},
+{y:"single",q:"Điều trị dự phòng lao (theo CTCLQG Việt Nam): Isoniazid liều nào và thời gian bao lâu?",o:["A. 5mg/kg trong 3 tháng","B. 5mg/kg trong 6 tháng","C. 5mg/kg trong 9 tháng","D. 5mg/kg trong 12 tháng"],c:1,x:"B đúng theo đề HMU. CTCLQG Việt Nam: INH 5 mg/kg/ngày trong 6 THÁNG cho trẻ em tiếp xúc hộ gia đình với lao phổi AFB(+) <5 tuổi. (Người lớn/HIV thường dùng 9 tháng theo WHO)."}
+]},
+
+{t:"4. Lao Phổi",q:[
+{y:"single",q:"Nguồn lây chính (nguy hiểm) của bệnh lao là:",o:["A. Lao phổi AFB(-)","B. Lao phổi AFB(+)","C. Lao phổi AFB(-), nuôi cấy(+)","D. Lao ngoài phổi"],c:1,x:"B đúng. LAO PHỔI AFB(+) là NGUỒN LÂY NGUY HIỂM NHẤT, khả năng lây gấp 2-10 lần so với lao phổi chỉ nuôi cấy dương tính."},
+{y:"single",q:"Triệu chứng toàn thân thường gặp nhất trong lao phổi là:",o:["A. Không sốt","B. Sốt nhẹ 37.5°C","C. Sốt cao 39°C","D. Hạ nhiệt độ"],c:1,x:"B đúng. Lao phổi thường có SỐT NHẸ về chiều tối (37,5-38°C), kèm vã mồ hôi đêm – khác với sốt cao của nhiễm khuẩn cấp."},
+{y:"single",q:"Triệu chứng cơ năng gặp NHIỀU NHẤT trong lao phổi:",o:["A. Ho ra máu","B. Ho khạc đờm kéo dài","C. Đau ngực","D. Khó thở"],c:1,x:"B đúng. HO KHẠC ĐỜM KÉO DÀI (>2 tuần) là triệu chứng cơ năng hay gặp nhất – dấu hiệu chỉ điểm cần xét nghiệm đờm sàng lọc lao."},
+{y:"single",q:"Xét nghiệm quan trọng nhất để chẩn đoán lao phổi:",o:["A. Đờm","B. Chụp phổi","C. Máu","D. Phản ứng Mantoux"],c:0,x:"A đúng. Xét nghiệm ĐỜM tìm vi khuẩn lao quan trọng nhất và thiết yếu nhất. Xquang nhạy nhưng không đặc hiệu."},
+{y:"single",q:"Kỹ thuật xét nghiệm đờm mà CTCLQG sử dụng nhiều nhất:",o:["A. Nhuộm đờm soi kính trực tiếp","B. Thuần nhất đờm rồi nhuộm soi","C. Nuôi cấy vi khuẩn lao","D. Sinh học phân tử PCR"],c:0,x:"A đúng. NHUỘM ĐỜM SOI KÍNH TRỰC TIẾP (Ziehl-Neelsen) được dùng nhiều nhất vì đơn giản, rẻ, nhanh, cho kết quả trong ngày."},
+{y:"single",q:"Tổn thương cơ bản của lao phổi trên Xquang là:",o:["A. Hình mờ tròn giới hạn rõ","B. Thâm nhiễm, nốt, hang","C. Trung thất rộng","D. Tràn dịch màng phổi"],c:1,x:"B đúng. Ba tổn thương CƠ BẢN của lao phổi: THÂM NHIỄM + NỐT + HANG – thường ở vùng đỉnh và dưới đòn."},
+{y:"single",q:"Tổn thương lao trên Xquang phổi chia thành mấy mức độ?",o:["A. 2 mức độ","B. 3 mức độ","C. 4 mức độ","D. 5 mức độ"],c:1,x:"B đúng. ATS (1980) chia 3 mức độ: Tổn thương nhỏ, Tổn thương vừa, Tổn thương rộng."},
+{y:"single",q:"Trong lao phổi, bạch cầu nào tăng trong máu ngoại vi?",o:["A. Bạch cầu đa nhân trung tính","B. Lymphocyte","C. Monocyte","D. Bạch cầu ái toan"],c:1,x:"B đúng. Trong lao phổi: bạch cầu KHÔNG tăng, nhưng tỷ lệ LYMPHOCYTE thường tăng. Bạch cầu đa nhân tăng trong nhiễm khuẩn cấp."},
+{y:"single",q:"Bệnh nhân lao phổi MỚI là người:",o:["A. Chưa dùng thuốc lao","B. Đã dùng thuốc lao trong tiền sử","C. Đã điều trị khỏi, nay bị bệnh lại AFB(+)","D. Chưa dùng thuốc lao HOẶC mới chỉ dùng chưa đủ 1 tháng"],c:3,x:"D đúng. Lao PHỔI MỚI: chưa BAO GIỜ dùng thuốc lao, hoặc đã dùng nhưng CHƯA ĐỦ 1 THÁNG."},
+{y:"single",q:"Bệnh nhân lao phổi điều trị THẤT BẠI khi:",o:["A. Còn AFB trong đờm sau 2 tháng điều trị","B. Còn AFB trong đờm sau 4 tháng điều trị","C. Vẫn còn AFB trong đờm từ tháng thứ 5 trở đi","D. Còn AFB sau 1 tháng điều trị"],c:2,x:"C đúng. THẤT BẠI: xét nghiệm đờm vẫn còn vi khuẩn lao TỪ THÁNG THỨ 5 TRỞ ĐI của quá trình điều trị."},
+{y:"single",q:"Bệnh lao phổi TÁI PHÁT được định nghĩa là:",o:["A. Điều trị 1 tháng còn AFB trong đờm","B. Điều trị 2 tháng còn AFB trong đờm","C. Điều trị 4 tháng còn AFB trong đờm","D. Điều trị đủ thời gian, kết luận khỏi bệnh, nay bị bệnh lại AFB(+)"],c:3,x:"D đúng. TÁI PHÁT: đã được xác nhận KHỎI BỆNH, nay mắc lại với AFB(+). Phân biệt với thất bại (AFB còn dương từ tháng 5 trở đi trong quá trình điều trị)."},
+{y:"single",q:"Thể lao phổi nào là thể CẤP TÍNH?",o:["A. U lao","B. Phế quản phế viêm lao","C. Lao kê","D. Viêm phổi bã đậu"],c:2,x:"C đúng. LAO KÊ là thể CẤP TÍNH: sốt cao li bì, khó thở, tím tái. Xquang: nốt nhỏ đồng đều '3 đều' rải rác hai phổi."},
+{y:"multi",q:"Biến chứng nào của lao phổi là CẤP CỨU?",o:["A. Ho ra máu","B. Bội nhiễm","C. Lao nhiều cơ quan","D. Tràn khí màng phổi"],c:[0,3],x:"A, D đúng. HO RA MÁU (cấp cứu nội/ngoại khoa tùy mức độ) và TRÀN KHÍ MÀNG PHỔI (đặc biệt nguy hiểm khi áp lực) là 2 biến chứng CẤP CỨU của lao phổi."},
+{y:"multi",q:"Câu nào ĐÚNG về bệnh lao phổi?",o:["A. Lao phổi là thể bệnh gặp nhiều nhất","B. Lao ngoài phổi là thể bệnh gặp nhiều nhất","C. Lao phổi phát hiện sớm, điều trị kết quả tốt","D. Lao phổi phát hiện muộn, điều trị kết quả tốt"],c:[0,2],x:"A, C đúng. Lao phổi chiếm ~80% tổng số bệnh lao – hay gặp NHẤT. Phát hiện sớm + điều trị đúng → kết quả TỐT. Phát hiện muộn dẫn đến biến chứng và kháng thuốc."},
+{y:"multi",q:"Hình ảnh hang lao trên phim Xquang là:",o:["A. Hình mờ tròn","B. Hình sáng tròn hoặc ô van","C. Hình sáng bờ khép kín, tròn hoặc bầu dục","D. Hình sáng bờ không khép kín"],c:[1,2],x:"B, C đúng. Hang lao trên Xquang là HÌNH SÁNG tròn/bầu dục, BỜ KHÉP KÍN, thành ≥2mm. Khác với bóng khí giãn phế nang."},
+{y:"single",q:"Phác đồ chữa lao phổi MỚI ở nước ta là:",o:["A. 2SRHZ/6HE","B. 2SRHZE/1RHZE/5R3H3E3","C. 2RHZ/4RH","D. 2RHZ/6RH"],c:0,x:"A đúng (theo đề HMU). Lao phổi mới → Phác đồ I: 2SRHZ/6HE (tương đương 2RHZE/4RHE theo hướng dẫn hiện hành)."}
+]},
+
+{t:"5. Lao Màng Phổi",q:[
+{y:"single",q:"Dịch màng phổi màu vàng chanh thường gặp trong bệnh:",o:["A. Ung thư màng phổi","B. Viêm màng phổi mủ","C. Lao màng phổi","D. Viêm màng phổi do virus"],c:2,x:"C đúng. LAO MÀNG PHỔI: dịch VÀNG CHANH + dịch tiết (Rivalta +) + nhiều lympho. Ung thư: hồng/đỏ; Viêm mủ: đục; Virus: thường trong."},
+{y:"single",q:"Biểu hiện lâm sàng tràn dịch màng phổi khi thăm khám:",o:["A. Hội chứng đông đặc co kéo","B. Hội chứng đông đặc và tiếng thổi ống","C. Tiếng cọ màng phổi","D. Hội chứng 3 giảm"],c:3,x:"D đúng. HỘI CHỨNG 3 GIẢM: Gõ đục + Rung thanh giảm + Rì rào phế nang giảm/mất. Đây là đặc trưng của tràn dịch màng phổi."},
+{y:"single",q:"Phương pháp nào có giá trị nhất để chẩn đoán SỚM tràn dịch màng phổi?",o:["A. Chụp Xquang phổi","B. Siêu âm màng phổi","C. Chọc hút dịch màng phổi","D. Chiếu Xquang phổi"],c:1,x:"B đúng. SIÊU ÂM MÀNG PHỔI phát hiện được dịch ít (vài ml), xác định vị trí chọc dò chính xác, phân biệt dịch tự do và khu trú."},
+{y:"single",q:"Yếu tố có giá trị nhất để chẩn đoán NGUYÊN NHÂN lao màng phổi:",o:["A. Xquang thấy hình ảnh lao xơ hang","B. Dịch màng phổi nhiều lympho, Rivalta(+)","C. Soi thuần nhất dịch màng phổi AFB(+)","D. Sinh thiết màng phổi thấy tổn thương nang lao"],c:3,x:"D đúng. SINH THIẾT MÀNG PHỔI thấy NANG LAO điển hình là tiêu chuẩn vàng chẩn đoán xác định nguyên nhân lao màng phổi."},
+{y:"single",q:"Ý nghĩa đúng nhất khi điều trị lao màng phổi thể tràn dịch:",o:["A. Hút dịch + corticoid + tập thở sớm","B. Hút dịch + corticoid + thuốc chống lao","C. Hút dịch + thuốc chống lao + tập thở sớm","D. Hút dịch sớm + thuốc chống lao + corticoid"],c:3,x:"D đúng. Điều trị lao màng phổi đầy đủ: HÚT DỊCH SỚM + THUỐC CHỐNG LAO (nguyên nhân) + CORTICOID (chống dính, giảm viêm)."},
+{y:"single",q:"Chọc hút dịch màng phổi trong lao màng phổi nên:",o:["A. Chọc hút và đặt sonde dẫn lưu ngay","B. Chọc hút sớm, hút 1 lần càng nhiều càng tốt","C. Chọc hút sớm, mỗi lần không quá 1000ml, hút đến khi hết dịch","D. Chọc hút kết hợp bơm thuốc lao vào khoang màng phổi"],c:2,x:"C đúng. Nguyên tắc: HÚT SỚM, mỗi lần KHÔNG QUÁ 1000 ml (tránh phù phổi tái tưới máu), hút đến khi hết dịch."},
+{y:"single",q:"Kỹ thuật thường dùng để xét nghiệm dịch màng phổi xác định nguyên nhân:",o:["A. Phản ứng Pandy","B. Nhuộm soi trực tiếp AFB","C. Phản ứng Rivalta","D. Xét nghiệm men LDH"],c:2,x:"C đúng. PHẢN ỨNG RIVALTA xác định tính chất dịch tiết (dương tính trong lao màng phổi) hay thấm (âm tính trong suy tim, suy thận)."},
+{y:"tf",q:"Nghĩ đến nguyên nhân lao khi hút dịch màng phổi thấy dịch đục, nhiều bạch cầu đa nhân.",c:false,x:"SAI. Lao màng phổi: dịch VÀNG CHANH, nhiều BẠCH CẦU LYMPHO. Dịch đục + nhiều bạch cầu đa nhân → VIÊM MÀNG PHỔI MỦ do vi khuẩn thông thường."},
+{y:"tf",q:"Chỉ có một phương pháp duy nhất để điều trị lao màng phổi là dùng kháng sinh chống lao.",c:true,x:"ĐÚNG. Điều trị THUỐC CHỐNG LAO là CHÍNH YẾU (điều trị nguyên nhân). Hút dịch và corticoid là hỗ trợ, không thể thay thế thuốc lao."},
+{y:"tf",q:"Góc sườn hoành từ vòm hoành hình răng cưa là hình ảnh Xquang của tràn dịch màng phổi.",c:false,x:"SAI. Tràn dịch màng phổi ÍT → mất góc sườn hoành (góc tù). Hình 'răng cưa' ở vòm hoành không phải đặc trưng của tràn dịch màng phổi."},
+{y:"tf",q:"Khi tràn dịch màng phổi nhiều, bệnh nhân thường nằm nghiêng về bên phổi bệnh.",c:true,x:"ĐÚNG. Dịch NHIỀU → nằm nghiêng bên PHỔI BỆNH để dịch dồn về phía bệnh → phổi lành được giải phóng → dễ thở hơn. Khi dịch ÍT → nằm nghiêng bên LÀNH."}
+]},
+
+{t:"6. Lao Màng Não",q:[
+{y:"single",q:"Lao màng não thường là thể:",o:["A. Lao sơ nhiễm","B. Lao tiên phát","C. Lao thứ phát","D. Lao mạn tính"],c:2,x:"C đúng. Lao màng não thường là LAO THỨ PHÁT – vi khuẩn từ tổn thương cũ lan theo đường máu/bạch huyết đến màng não."},
+{y:"single",q:"Đường gây bệnh chủ yếu của vi khuẩn lao trong lao màng não:",o:["A. Qua da, niêm mạc","B. Đường hô hấp","C. Đường máu, bạch huyết","D. Đường tiêu hoá"],c:2,x:"C đúng. Vi khuẩn lao đến màng não chủ yếu theo ĐƯỜNG MÁU VÀ BẠCH HUYẾT từ tổn thương ban đầu (thường ở phổi)."},
+{y:"single",q:"Xét nghiệm quan trọng nhất trong chẩn đoán lao màng não:",o:["A. Phản ứng Mantoux","B. Công thức máu, lắng máu","C. Xét nghiệm dịch não tuỷ","D. Chụp CT não"],c:2,x:"C đúng. XÉT NGHIỆM DỊCH NÃO TỦY là quan trọng nhất và thiết yếu: màu sắc, protein, đường muối, tế bào, tìm AFB."},
+{y:"single",q:"Màu của dịch não tuỷ trong lao màng não thường là:",o:["A. Màu đỏ","B. Màu đục","C. Trong","D. Vàng nhạt (vàng chanh)"],c:3,x:"D đúng. Dịch não tủy lao màng não: VÀNG NHẠT (ánh vàng) – do protein tăng cao. Không đục (viêm mủ), không đỏ (xuất huyết)."},
+{y:"single",q:"Albumin trong dịch não tuỷ ở bệnh nhân lao màng não:",o:["A. Bình thường","B. Giảm","C. Tăng, gặp nhiều ở mức 1–3 g/l","D. Tăng rất cao, trên 30g/l"],c:2,x:"C đúng. Protein dịch não tủy TĂNG, thường 1–3 g/l (bình thường <0,45 g/l). Phản ứng Pandy dương tính."},
+{y:"single",q:"Yếu tố có giá trị chẩn đoán CHÍNH XÁC lao màng não:",o:["A. Phản ứng Mantoux dương tính mạnh","B. Phản ứng Pandy dương tính","C. Tìm thấy AFB trong dịch não tuỷ","D. Phản ứng ELISA dương tính"],c:2,x:"C đúng. TÌM THẤY AFB TRONG DỊCH NÃO TỦY là bằng chứng chẩn đoán XÁC ĐỊNH nhất (tỷ lệ dương tính 20-45%)."},
+{y:"multi",q:"Lao màng não là: (Chọn tất cả đúng)",o:["A. Bệnh nhiễm trùng mạn tính","B. Bệnh chỉ gặp ở trẻ em","C. Có tiên lượng nặng","D. Không có biện pháp phòng","E. Tỷ lệ tử vong cao","F. Thường do vi khuẩn lao người gây bệnh"],c:[2,4,5],x:"C, E, F đúng. Lao màng não: tiên lượng RẤT NẶNG, tỷ lệ tử vong cao (20-60%), chủ yếu do M. tuberculosis. Có thể gặp mọi lứa tuổi và CÓ THỂ PHÒNG ĐƯỢC bằng BCG."},
+{y:"multi",q:"Bệnh nhân lao màng não thường NẶNG khi:",o:["A. Được chẩn đoán muộn","B. Phản ứng Mantoux dương tính mạnh","C. Có triệu chứng hôn mê","D. Sốt cao","E. Ở trẻ nhỏ"],c:[0,2,4],x:"A, C, E đúng. Nặng khi: chẩn đoán muộn; hôn mê = giai đoạn III; ở trẻ nhỏ có hệ miễn dịch yếu. Sốt cao và Mantoux mạnh không phải tiêu chí đánh giá nặng."},
+{y:"tf",q:"Dùng corticoid điều trị ở những tháng cuối có tác dụng giảm di chứng lao màng não.",c:false,x:"SAI. Corticosteroid có hiệu quả khi dùng trong 6-8 TUẦN ĐẦU điều trị – giảm phù não, giảm tử vong. Dùng ở tháng cuối không còn tác dụng giảm di chứng."},
+{y:"tf",q:"Khi nghi bệnh nhân mắc lao màng não cần xét nghiệm dịch não tủy.",c:true,x:"ĐÚNG. Khi nghi lao màng não → phải chọc dò tủy sống lấy dịch não tủy xét nghiệm NGAY. Đây là xét nghiệm thiết yếu không thể thiếu."},
+{y:"tf",q:"Soi đáy mắt ở bệnh nhân lao màng não có thể phát hiện được hạt lao.",c:true,x:"ĐÚNG. Trong lao kê và lao màng não, vi khuẩn lan theo đường máu có thể tạo HẠT LAO Ở ĐÁY MẮT (lao hắc võng mạc). Soi đáy mắt có giá trị chẩn đoán bổ sung."},
+{y:"tf",q:"Chụp phim Xquang phổi nếu có hình ảnh lao kê, rất có giá trị góp phần chẩn đoán lao màng não.",c:true,x:"ĐÚNG. Hình ảnh LAO KÊ trên Xquang phổi là bằng chứng gián tiếp rất có giá trị, gợi ý vi khuẩn lao đã lan theo đường máu đến màng não."},
+{y:"single",q:"Lao màng não là thể bệnh hay gặp trong:",o:["a. lao sơ nhiễm","b. lao lan tràn theo đường máu","c. lao thứ phát","d. lao tiên phát","e. lao ngoài phổi"],c:1,x:"b đúng. Lao màng não hay gặp trong LAO LAN TRÀN THEO ĐƯỜNG MÁU (lao kê). Vi khuẩn từ ổ lao cũ hoặc mới lan theo đường máu đến màng não vùng nền sọ."},
+{y:"single",q:"Khi mắc lao màng não, vi khuẩn lao thường gây tổn thương nhiều ở:",o:["a. nhu mô não","b. màng tủy","c. màng não vùng nền sọ","d. màng não trong não thất"],c:2,x:"c đúng. Lao màng não tổn thương NHIỀU NHẤT ở MÀNG NÃO VÙNG NỀN SỌ. Tại đây có chéo thị giác và các dây thần kinh sọ não → giải thích các dấu hiệu tổn thương dây thần kinh sọ."}
+]},
+
+{t:"7. Lao Màng Bụng",q:[
+{y:"single",q:"Dịch màng bụng màu vàng chanh, xét nghiệm nhiều bạch cầu lympho gặp trong:",o:["A. Xơ gan cổ chướng","B. Ung thư màng bụng","C. Lao màng bụng","D. Viêm màng bụng do tạp khuẩn"],c:2,x:"C đúng. LAO MÀNG BỤNG: dịch VÀNG CHANH + dịch tiết (Rivalta +) + nhiều LYMPHO + protein >30g/l."},
+{y:"single",q:"Phương pháp có giá trị nhất để chẩn đoán sớm tràn dịch màng bụng:",o:["A. Siêu âm ổ bụng","B. Chiếu Xquang ổ bụng","C. Chọc thăm dò ổ bụng","D. Chụp Xquang ổ bụng"],c:0,x:"A đúng. SIÊU ÂM Ổ BỤNG phát hiện sớm dịch ít, phân biệt dịch tự do/khu trú, hướng dẫn chọc dò chính xác."},
+{y:"single",q:"Yếu tố có giá trị nhất để chẩn đoán nguyên nhân lao màng bụng:",o:["A. Soi ổ bụng thấy hình ảnh kê ở màng bụng","B. Dịch vàng chanh, nhiều lympho, Rivalta(+)","C. Soi thuần nhất dịch màng bụng AFB(+)","D. Sinh thiết màng bụng thấy tổn thương nang lao"],c:3,x:"D đúng. SINH THIẾT MÀNG BỤNG thấy NANG LAO là tiêu chuẩn vàng chẩn đoán xác định nguyên nhân lao màng bụng."},
+{y:"single",q:"Điều trị lao màng bụng thể tràn dịch, ý nào đúng NHẤT?",o:["A. Hút dịch + bơm thuốc lao vào khoang màng bụng + uống thuốc lao","B. Hút dịch sớm + thuốc lao + corticoid","C. Hút dịch sớm + thuốc lao + nghỉ ngơi","D. Hút dịch sớm + thuốc lao + corticoid + thuốc điều trị triệu chứng"],c:3,x:"D đúng. Điều trị đầy đủ: HÚT DỊCH SỚM + THUỐC CHỐNG LAO + CORTICOID (chống dính) + THUỐC TRIỆU CHỨNG. KHÔNG bơm thuốc lao vào khoang màng bụng."},
+{y:"single",q:"Kết quả thăm khám: bụng chướng hình bầu dục, dấu hiệu bàn cờ đam(+), nghĩ đến:",o:["A. Khối u ác tính trong ổ bụng","B. Xơ gan","C. Hội chứng Demons Meigs","D. Lao màng bụng thể loét bã đậu","E. Ung thư màng bụng"],c:3,x:"D đúng. Bụng chướng hình bầu dục không đối xứng + DẤU HIỆU BÀN CỜ ĐAM(+) (vùng đục xen vùng trong không đồng đều) → LAO MÀNG BỤNG THỂ LOÉT BÃ ĐẬU."},
+{y:"multi",q:"Biến chứng hay gặp trong lao màng bụng:",o:["A. Vỡ ổ lao","B. Tắc ruột do dây xơ","C. Áp xe","D. Thủng ruột"],c:[1],x:"B đúng. Biến chứng hay gặp nhất là TẮC RUỘT DO DÂY XƠ (dính ruột sau viêm mạn tính). Áp xe lạnh rò ít gặp hơn."},
+{y:"tf",q:"Tràn dịch màng bụng là thể hiếm gặp của lao màng bụng.",c:false,x:"SAI. Thể TRÀN DỊCH TỰ DO (cổ chướng) là thể LAO MÀNG BỤNG PHỔ BIẾN NHẤT, hay gặp nhất, đặc biệt giai đoạn đầu."},
+{y:"tf",q:"Phẫu thuật là biện pháp tốt nhất để điều trị lao màng bụng.",c:false,x:"SAI. Điều trị THUỐC CHỐNG LAO NỘI KHOA là CHÍNH YẾU. Phẫu thuật chỉ khi có biến chứng: tắc ruột, thủng ruột, áp xe lạnh lớn."},
+{y:"tf",q:"Trong bệnh cảnh lao đa màng hay có lao màng bụng.",c:true,x:"ĐÚNG. Lao đa màng (lao nhiều thanh mạc) thường gặp ở người suy giảm miễn dịch, đặc biệt lao/HIV. Các màng thường bị tổn thương đồng thời."},
+{y:"single",q:"Chọc hút dịch màng bụng trong điều trị lao, nên:",o:["A. Đặt sonde dẫn lưu ngay","B. Hút 1 lần càng nhiều càng tốt","C. Hút sớm, mỗi lần không quá 1000ml, hút đến khi hết dịch","D. Bơm thuốc lao vào khoang màng bụng"],c:2,x:"C đúng. Nguyên tắc giống màng phổi: HÚT SỚM, mỗi lần KHÔNG QUÁ 1000ml, hút đến khi hết dịch."},
+{y:"multi",q:"Triệu chứng thực thể lao màng bụng thể tràn dịch tự do khi thăm khám:",o:["A. Bàn cờ Đam","B. Đám quánh phúc mạc","C. Dấu hiệu sóng vỗ(+)","D. Cổ chướng"],c:[2,3],x:"C, D đúng. Thể TRÀN DỊCH TỰ DO: Cổ chướng (bụng to, căng, gõ đục vùng thấp thay đổi theo tư thế) và Sóng vỗ(+). Bàn cờ đam(+) gặp trong thể LOÉT BÃ ĐẬU."},
+{y:"tf",q:"Chỉ định điều trị ngoại khoa khi có biến chứng tắc ruột, thủng ruột, ổ áp xe lạnh.",c:true,x:"ĐÚNG. Đây là 3 chỉ định ngoại khoa chính trong lao màng bụng: tắc ruột, thủng ruột, áp xe lạnh lớn không đáp ứng điều trị nội khoa."}
+]},
+
+{t:"8. Lao Hạch Ngoại Biên",q:[
+{y:"single",q:"Triệu chứng toàn thân của bệnh nhân lao hạch thường gặp là:",o:["A. Sốt cao kèm mệt mỏi, gầy sút cân","B. Sốt nhẹ về chiều, ra mồ hôi đêm","C. Ít khi sốt, chỉ cảm giác gai rét về buổi chiều","D. Sốt không rõ nguyên nhân"],c:2,x:"C đúng. Lao hạch có triệu chứng toàn thân NGHÈO NÀN: ÍT KHI SỐT, chỉ gai rét về chiều. Đây là điểm phân biệt với viêm hạch do vi khuẩn thông thường."},
+{y:"single",q:"Trong lao hạch ngoại biên, nhóm hạch nào hay gặp nhất?",o:["A. Nhóm hạch cổ","B. Nhóm hạch nách 2 bên","C. Nhóm hạch bẹn 2 bên","D. Hạch to ở nhiều vị trí"],c:0,x:"A đúng. LAO HẠCH CỔ chiếm 80-90% lao hạch ngoại biên. Hay gặp nhất là nhóm hạch dọc theo cơ ức đòn chũm."},
+{y:"single",q:"Triệu chứng tại chỗ đặc trưng của lao hạch ngoại biên:",o:["A. Hạch sưng to, nóng, đỏ, đau","B. Hạch sưng to, đỏ, không nóng, không đau","C. Hạch sưng to, không nóng, không đỏ, không đau","D. Hạch sưng to, đau, không nóng, không đỏ"],c:2,x:"C đúng. Đặc trưng lao hạch: SƯNG TO + KHÔNG NÓNG + KHÔNG ĐỎ + KHÔNG ĐAU. Phân biệt với viêm hạch vi khuẩn thông thường (nóng, đỏ, đau)."},
+{y:"single",q:"Yếu tố quan trọng nhất để chẩn đoán XÁC ĐỊNH lao hạch ngoại biên:",o:["A. Tìm thấy vi khuẩn lao trong chất chọc hút hạch hoặc mủ rò","B. Tìm thấy hình ảnh nang lao trong mảnh sinh thiết","C. Phản ứng Mantoux dương tính","D. Có hình ảnh nghi lao trên phim phổi"],c:0,x:"A đúng. TÌM THẤY VI KHUẨN LAO trong bệnh phẩm chọc hút hạch hoặc mủ rò là bằng chứng quan trọng nhất chẩn đoán xác định."},
+{y:"single",q:"Thời gian điều trị lao hạch:",o:["A. 6 tháng","B. 8 tháng","C. 9 tháng - 12 tháng","D. 18 tháng"],c:2,x:"C đúng. Thời gian điều trị lao hạch: 9-12 THÁNG (dài hơn lao phổi thông thường vì hạch hấp thu thuốc kém)."},
+{y:"single",q:"Chủ động trích dẫn lưu mủ hạch lao nhuyễn hóa nhằm:",o:["A. Tránh hạch rò mủ ra bên ngoài","B. Hạn chế xuất hiện hạch mới","C. Đề phòng nhiễm khuẩn huyết","D. Tránh vết sẹo xấu"],c:0,x:"A đúng. Trích dẫn lưu CHỦ ĐỘNG nhằm TRÁNH HẠCH TỰ VỠ RÒ KHÔNG KIỂM SOÁT. Việc trích chủ động cho kết quả tốt hơn, sẹo đẹp hơn."},
+{y:"single",q:"Thành phần NÀO KHÔNG thuộc nang lao điển hình?",o:["A. Hoại tử bã đậu","B. Tế bào bán liên","C. Tế bào Langerhans, lympho","D. Tế bào xơ","E. Bạch cầu trung tính"],c:4,x:"E đúng. Nang lao điển hình gồm: (1) Hoại tử bã đậu; (2) Tế bào bán liên; (3) Tế bào Langerhans; (4) Lympho bào; (5) Lớp xơ ngoài. BẠCH CẦU TRUNG TÍNH không có trong nang lao."},
+{y:"single",q:"Trong điều trị lao hạch ngoại biên thì:",o:["A. Điều trị nội khoa là chủ yếu","B. Mổ bóc hạch là quan trọng","C. Chạy tia xạ vùng hạch bị lao","D. Không cần điều trị, hạch tự nhỏ"],c:0,x:"A đúng. ĐIỀU TRỊ NỘI KHOA bằng thuốc chống lao là CHÍNH YẾU. Phẫu thuật chỉ khi trích dẫn lưu hạch nhuyễn hóa hoặc bóc nhóm hạch khi cần."},
+{y:"multi",q:"Lao hạch ngoại biên nhóm hạch cổ thường gặp:",o:["A. Ở 1 bên cổ","B. Hoặc ở cả 2 bên cổ","C. Tất cả các nhóm hạch ở cổ","D. Hạch thường to, mật độ chắc"],c:[0,1],x:"A, B đúng. Lao hạch cổ có thể: 1 bên cổ (77%) HOẶC 2 bên cổ. Bên phải gặp nhiều gấp 2 lần bên trái."},
+{y:"tf",q:"Trong lao hạch ngoại biên, bệnh nhân thường ít khi có sốt.",c:true,x:"ĐÚNG. Lao hạch ngoại biên là thể lao có triệu chứng toàn thân NGHÈO NÀN. Bệnh nhân ít sốt – điểm phân biệt với viêm hạch vi khuẩn thông thường."}
+]},
+
+{t:"9. Lao Xương Khớp",q:[
+{y:"single",q:"Triệu chứng cơ năng hay gặp của lao cột sống là:",o:["A. Đau cột sống lưng","B. Đau ngực","C. Đau 2 chi trên","D. Đau 2 chi dưới"],c:0,x:"A đúng. ĐAU CỘT SỐNG LƯNG là triệu chứng cơ năng hay gặp nhất – đau cố định, liên tục, tăng dần, có thể lan kiểu rễ thần kinh."},
+{y:"single",q:"Vị trí tổn thương lao xương khớp hay gặp NHẤT là:",o:["A. Lao khớp háng","B. Lao khớp gối","C. Lao cột sống","D. Lao khớp cổ bàn chân"],c:2,x:"C đúng. LAO CỘT SỐNG chiếm 60-70% trong tất cả lao xương khớp. Đây là vị trí hay gặp nhất."},
+{y:"single",q:"Lao cột sống chiếm bao nhiêu % trong lao xương khớp?",o:["A. 50-60%","B. 60-70%","C. 40-50%","D. 70-80%"],c:1,x:"B đúng. Lao cột sống chiếm 60-70% trong tất cả các thể lao xương khớp – vị trí hay gặp nhất."},
+{y:"single",q:"Chẩn đoán xác định lao cột sống dựa vào:",o:["A. Hình ảnh Xquang cột sống","B. Phản ứng Mantoux dương tính","C. Tốc độ máu lắng tăng cao","D. Tìm thấy AFB trong dịch mủ áp xe lạnh cột sống"],c:3,x:"D đúng. TÌM THẤY AFB trong mủ ÁP XE LẠNH hoặc nang lao qua sinh thiết là tiêu chuẩn vàng chẩn đoán xác định lao cột sống."},
+{y:"single",q:"Điều trị lao cột sống chủ yếu là:",o:["A. Nội khoa bằng các thuốc chống lao","B. Ngoại khoa","C. Bó bột","D. Lý liệu pháp"],c:0,x:"A đúng. ĐIỀU TRỊ NỘI KHOA bằng thuốc chống lao là CHÍNH YẾU. Ngoại khoa chỉ khi có chỉ định đặc biệt."},
+{y:"single",q:"Điều trị ngoại khoa lao cột sống khi:",o:["A. Có triệu chứng đầu tiên","B. Có chèn ép tuỷ","C. Đau lưng nhiều","D. Đốt sống lồi ra phía sau"],c:1,x:"B đúng. Chỉ định ngoại khoa: khi lao cột sống có DẤU HIỆU ÉP TỦY (liệt mềm 2 chi dưới, rối loạn cơ tròn). Đau lưng nhiều KHÔNG phải chỉ định mổ."},
+{y:"multi",q:"Điều trị ngoại khoa lao cột sống khi có:",o:["a. lao cột sống có ép tủy","b. lao có ổ áp xe lạnh lớn","c. tổn thương lao phá hủy thân đốt sống nhiều","d. đau cột sống nhiều"],c:[0,1,2],x:"a, b, c đúng. Chỉ định ngoại khoa: (a) Ép tủy; (b) Áp xe lạnh lớn/rò; (c) Phá hủy xương nhiều cần cố định. ĐAU NHIỀU (d) KHÔNG phải chỉ định mổ."},
+{y:"multi",q:"Triệu chứng Xquang của lao cột sống thường gặp, NGOẠI TRỪ:",o:["A. Hẹp khe khớp","B. Tiêu huỷ xương","C. áp xe lạnh","D. Vôi hoá cột sống"],c:[3],x:"D là ngoại trừ. VÔI HÓA CỘT SỐNG không phải đặc trưng của lao cột sống. Đặc trưng: (A) Hẹp đĩa đệm sớm; (B) Tiêu hủy/phá hủy thân đốt; (C) Áp xe lạnh (hình bó thoi)."},
+{y:"tf",q:"Điều trị lao xương khớp bằng ngoại khoa là chủ yếu.",c:false,x:"SAI. THUỐC CHỐNG LAO NỘI KHOA là CHÍNH YẾU. Ngoại khoa chỉ hỗ trợ khi có biến chứng: ép tủy, áp xe lạnh lớn, phá hủy xương nặng."},
+{y:"tf",q:"Lao cột sống có dấu hiệu ép tủy cần chỉ định mổ sớm giải phóng chèn ép.",c:true,x:"ĐÚNG. Khi lao cột sống gây ÉP TỦY → PHẪU THUẬT GIẢI PHÓNG CHÈN ÉP CÀNG SỚM CÀNG TỐT (sau 1-3 tháng dùng thuốc lao). Chờ đợi có thể gây liệt vĩnh viễn."},
+{y:"single",q:"Tổn thương Xquang lao cột sống hay gặp ở mấy đốt sống?",o:["A. Tổn thương 2 đốt sống","B. Tổn thương 3 đốt sống","C. Tổn thương 4 đốt sống","D. Tổn thương 1 đốt sống"],c:0,x:"A đúng. Lao cột sống điển hình tổn thương 2 ĐỐT SỐNG LIỀN KỀ (vi khuẩn xâm lấn từ đốt này sang đốt kề qua đĩa đệm). Xquang: hẹp đĩa đệm + phá hủy thân đốt sống + áp xe lạnh."}
+]},
+
+{t:"10. Lao Tiết Niệu",q:[
+{y:"single",q:"Điều trị lao tiết niệu chủ yếu là:",o:["A. Nội khoa – Dùng các thuốc lao","B. Ngoại khoa","C. Lý liệu pháp","D. Phục hồi chức năng"],c:0,x:"A đúng. NỘI KHOA bằng THUỐC CHỐNG LAO là CHÍNH YẾU. Ngoại khoa chỉ khi thận bị ứ mủ, hẹp niệu quản nặng."},
+{y:"single",q:"Điều trị lao tiết niệu bằng ngoại khoa khi:",o:["A. Mới bị bệnh","B. Thận bị ứ mủ","C. Đau nhiều vùng lưng","D. Có đái ra máu"],c:1,x:"B đúng. Chỉ định ngoại khoa: khi THẬN BỊ Ứ MỦ (thận phá hủy hoàn toàn, vô chức năng) → phẫu thuật cắt bỏ thận."},
+{y:"single",q:"Cận lâm sàng quan trọng để chẩn đoán xác định lao tiết niệu:",o:["A. Tìm AFB trong nước tiểu","B. Chụp Xquang ổ bụng không chuẩn bị","C. Soi bàng quang","D. Xét nghiệm máu lắng"],c:0,x:"A đúng. TÌM AFB TRONG NƯỚC TIỂU (soi thuần nhất, nuôi cấy) là xét nghiệm chính để chẩn đoán xác định lao tiết niệu."},
+{y:"single",q:"Cận lâm sàng có giá trị nhất giúp chẩn đoán lao bàng quang:",o:["A. Soi bàng quang và sinh thiết tìm nang lao","B. Siêu âm bàng quang","C. Xét nghiệm nước tiểu tìm AFB thuần nhất","D. Tìm vi khuẩn lao trong nước tiểu bằng nuôi cấy"],c:0,x:"A đúng. SOI BÀNG QUANG VÀ SINH THIẾT tìm NANG LAO là tiêu chuẩn vàng chẩn đoán xác định lao bàng quang."},
+{y:"single",q:"Trong lao tiết niệu sinh dục, tỷ lệ nam/nữ là:",o:["A. Nam nữ bằng nhau","B. Nam nhiều hơn nữ","C. Nữ nhiều hơn nam","D. Chỉ gặp ở nam"],c:2,x:"C đúng. Lao tiết niệu sinh dục gặp Ở NỮ NHIỀU HƠN NAM. Lao sinh dục nữ thường tổn thương nội mạc tử cung (65-85%), phần phụ (45-60%)."},
+{y:"multi",q:"Triệu chứng cơ năng hay gặp trong lao tiết niệu:",o:["A. Rối loạn bài tiết nước tiểu","B. Đái ra máu","C. Đái ra mủ","D. Đau vùng thắt lưng"],c:[0,1,2,3],x:"A, B, C, D đều đúng. Tất cả 4 triệu chứng đều hay gặp trong lao tiết niệu, với (A) rối loạn bài tiết (đái rắt, đái buốt) là đặc hiệu nhất."},
+{y:"tf",q:"Trong lao tiết niệu, lao thận hay gặp nhất.",c:true,x:"ĐÚNG. LAO THẬN là thể lao tiết niệu HAY GẶP NHẤT. Vi khuẩn lan theo đường máu đến thận, từ đó gây tổn thương niệu quản và bàng quang."},
+{y:"tf",q:"Thường gặp lao sinh dục kết hợp với lao thận.",c:true,x:"ĐÚNG. Lao sinh dục thường đi kèm với lao thận vì cùng nguồn gốc (lan theo đường máu) và vi khuẩn từ thận theo đường nước tiểu có thể gây tổn thương đường sinh dục."},
+{y:"tf",q:"Bệnh nhân lao thận khi không có suy thận không cần giảm liều streptomycin.",c:false,x:"SAI. Lao thận dù chưa suy thận vẫn có tổn thương thực thể thận. Streptomycin bài tiết qua thận → cần theo dõi chức năng thận và CÓ THỂ CẦN điều chỉnh liều."},
+{y:"single",q:"Triệu chứng lâm sàng lao sinh dục nam, NGOẠI TRỪ:",o:["A. Đau vùng tinh hoàn","B. Tinh hoàn, mào tinh hoàn sưng","C. Bìu sưng to, tràn dịch màng tinh hoàn","D. Rò tinh hoàn, chất bã đậu thoát ra qua lỗ rò","E. Đái máu, đái mủ"],c:4,x:"E là ngoại trừ. Đái máu, đái mủ là triệu chứng của LAO THẬN/BÀNG QUANG – KHÔNG phải đặc trưng của lao sinh dục nam."},
+{y:"single",q:"Phác đồ điều trị lao tiết niệu được CTCLQG khuyến cáo:",o:["A. 2RHZS/6HE","B. 2RHZE/6HE","C. 2RHZSE/RHZE/5(HER)3","D. 2RHZ/6HE"],c:1,x:"B đúng. Phác đồ điều trị lao tiết niệu theo CTCLQG: 2RHZE/6HE (tương tự lao ngoài phổi khác)."}
+]},
+
+{t:"11. Điều Trị Bệnh Lao",q:[
+{y:"single",q:"Liều điều trị hàng ngày của Rifampicin là:",o:["A. 8 mg/kg","B. 10 mg/kg","C. 12 mg/kg","D. 15 mg/kg"],c:1,x:"B đúng. Rifampicin liều hàng ngày: 10 mg/kg (8-12 mg/kg), tối đa 600 mg/ngày. Uống xa bữa ăn để đảm bảo hấp thu tốt."},
+{y:"single",q:"Liều điều trị hàng ngày của Isoniazid là:",o:["A. 4 mg/kg","B. 5 mg/kg","C. 6 mg/kg","D. 10 mg/kg"],c:1,x:"B đúng. Isoniazid liều hàng ngày: 5 mg/kg (4-6 mg/kg), tối đa 300 mg/ngày."},
+{y:"single",q:"Liều điều trị hàng ngày của Pyrazinamid là:",o:["A. 20 mg/kg","B. 25mg/kg","C. 30 mg/kg","D. 35 mg/kg"],c:2,x:"C đúng (theo đề HMU). Pyrazinamid: 25-30 mg/kg/ngày. Tối đa 2g/ngày. Liều cách quãng 3 lần/tuần: 35 mg/kg."},
+{y:"single",q:"Liều điều trị hàng ngày của Streptomycin là:",o:["A. 12 mg/kg","B. 15 mg/kg","C. 18 mg/kg","D. 20mg/kg"],c:1,x:"B đúng. Streptomycin liều hàng ngày: 15 mg/kg tiêm bắp, tối đa 1g/ngày. BN <50kg dùng 0,75g/ngày."},
+{y:"single",q:"Liều điều trị hàng ngày của Ethambutol là:",o:["A. 10 mg/kg","B. 15 mg/kg","C. 20 mg/kg","D. 25 mg/kg","E. 30 mg/kg"],c:4,x:"E đúng (theo đề HMU). Ethambutol: 15-20 mg/kg/ngày theo WHO; đề HMU ghi 30 mg/kg. Trên thực tế: 15-20 mg/kg là tiêu chuẩn phổ biến."},
+{y:"single",q:"Rifampicin là thuốc:",o:["A. Tổng hợp hoàn toàn","B. Diệt khuẩn","C. Chỉ tác dụng với vi khuẩn lao","D. Gây tai biến viêm thần kinh ngoại biên"],c:1,x:"B đúng. Rifampicin là thuốc DIỆT KHUẨN và TIỆT KHUẨN. Bán tổng hợp từ rifamicin. Tác dụng với nhiều loại vi khuẩn, không chỉ lao."},
+{y:"single",q:"INH (Isoniazid) là thuốc:",o:["A. Bán tổng hợp","B. Kìm khuẩn","C. Tai biến viêm thần kinh thị giác","D. Bị acetyl hoá ở gan"],c:3,x:"D đúng. Isoniazid BỊ ACETYL HÓA Ở GAN. Tốc độ acetyl hóa khác nhau theo chủng tộc (nhanh/chậm). Tai biến đặc trưng là viêm thần kinh NGOẠI BIÊN (không phải thị giác – đó là Ethambutol)."},
+{y:"single",q:"Pyrazinamid là thuốc:",o:["A. Gây tai biến viêm gan","B. Thuốc kìm khuẩn","C. Thuốc chống lao thứ yếu","D. Được tổng hợp từ năm 1960"],c:0,x:"A đúng. Pyrazinamid GÂY TAI BIẾN VIÊM GAN + tăng acid uric máu. Là thuốc TIỆT KHUẨN mạnh (không phải thứ yếu), đặc biệt hiệu quả với vi khuẩn nội bào và môi trường acid."},
+{y:"single",q:"Ethambutol là thuốc có tác dụng:",o:["A. Diệt khuẩn mạnh","B. Gây tai biến viêm gan","C. Kìm khuẩn","D. Bán tổng hợp từ nấm"],c:2,x:"C đúng. Ethambutol là thuốc KÌM KHUẨN. Tai biến đặc trưng: viêm thần kinh THỊ GIÁC (giảm thị lực, rối loạn màu sắc) – không phải viêm gan."},
+{y:"multi",q:"Những thuốc chống lao có thể gây tai biến VIÊM GAN là:",o:["A. Rifampicin, isoniazid và streptomycin","B. Rifampicin, isoniazid và ethambutol","C. Rifampicin, isoniazid và pyrazinamid","D. Rifampicin, pyrazinamid và ethambutol"],c:[2],x:"C đúng. Ba thuốc gây viêm gan: RIFAMPICIN (R) + ISONIAZID (H) + PYRAZINAMID (Z). Khi phối hợp R+H tỷ lệ viêm gan cao hơn. Streptomycin độc thận và thần kinh VIII; Ethambutol độc thần kinh thị giác."},
+{y:"tf",q:"Pyrazinamid là thuốc diệt khuẩn lao tốt nhất với nhóm vi khuẩn nội bào.",c:true,x:"ĐÚNG. Pyrazinamid có tác dụng TIỆT KHUẨN đặc biệt tốt với vi khuẩn LAO NỘI BÀO (trong đại thực bào) và vi khuẩn ở môi trường ACID."},
+{y:"tf",q:"Có thể sử dụng streptomycin để điều trị cho phụ nữ có thai nhưng cần giảm liều.",c:false,x:"SAI. Streptomycin TUYỆT ĐỐI KHÔNG DÙNG cho phụ nữ có thai vì gây ĐIẾC BẨM SINH cho thai nhi. Phác đồ cho phụ nữ có thai: 2RHZ/4RH (thay S bằng Z)."},
+{y:"tf",q:"Chiến lược DOTS có nghĩa là điều trị hóa trị liệu dài ngày có kiểm soát trực tiếp.",c:false,x:"SAI. DOTS = Directly Observed Treatment Short-course = Hóa trị liệu NGẮN NGÀY (6-8 tháng) CÓ KIỂM SOÁT TRỰC TIẾP. Không phải 'dài ngày'."},
+{y:"multi",q:"Thuốc nào dưới đây có tác dụng TIỆT KHUẨN?",o:["A. Rifampicin","B. Pyrazinamid","C. Isoniazid","D. Ethambutol"],c:[0,1],x:"A, B đúng. TIỆT KHUẨN (diệt vi khuẩn ở mọi điều kiện kể cả nội bào và môi trường acid): Rifampicin và Pyrazinamid. Isoniazid và Streptomycin là DIỆT KHUẨN. Ethambutol là KÌM KHUẨN."}
+]},
+
+{t:"12. Phòng Bệnh Lao",q:[
+{y:"single",q:"Đối tượng tiêm BCG phòng lao ở Việt Nam là:",o:["A. Trẻ từ 10 đến 15 tuổi","B. Trẻ sơ sinh đến dưới 1 tuổi","C. Trẻ từ 5 đến 10 tuổi","D. Trẻ từ 1 đến 5 tuổi"],c:1,x:"B đúng. BCG tiêm cho TRẺ SƠ SINH ĐẾN DƯỚI 1 TUỔI trong Chương trình Tiêm chủng mở rộng Việt Nam. Tốt nhất tiêm ngay sau sinh."},
+{y:"single",q:"Bản chất của BCG vaccine là … giảm độc lực:",o:["A. Vi khuẩn lao người","B. Vi khuẩn lao bò","C. Vi khuẩn lao chim","D. Trực khuẩn kháng cồn toan không điển hình"],c:1,x:"B đúng. BCG (Bacille Calmette-Guérin) là VI KHUẨN LAO BÒ (M. bovis) đã giảm độc lực sau 231 lần cấy chuyển trong 13 năm (1908-1921)."},
+{y:"single",q:"Kỹ thuật tiêm BCG cho trẻ em là:",o:["A. Tiêm bắp","B. Tiêm tĩnh mạch","C. Tiêm dưới da","D. Tiêm trong da"],c:3,x:"D đúng. BCG tiêm TRONG DA – bắt buộc để tạo phản ứng miễn dịch tại chỗ và hệ thống. Tiêm dưới da hoặc bắp sẽ giảm hiệu quả."},
+{y:"single",q:"Chỉ định tiêm BCG vaccine phòng lao:",o:["A. Trẻ đã nhiễm lao","B. Trẻ nhiễm HIV có triệu chứng lâm sàng","C. Trẻ chưa nhiễm lao","D. Trẻ đang bị bệnh lao"],c:2,x:"C đúng. BCG chỉ tiêm cho TRẺ CHƯA NHIỄM LAO. Không tiêm: trẻ đang bị lao, trẻ HIV có triệu chứng, trẻ đẻ non, đang nhiễm khuẩn cấp."},
+{y:"single",q:"Dự phòng lao hiện nay bằng thuốc nào?",o:["A. Uống Rifampicin","B. Uống Isoniazid","C. Uống Pyrazinamid","D. Uống Ethambutol"],c:1,x:"B đúng. HOÁ DỰ PHÒNG LAO sử dụng ISONIAZID (INH) 5 mg/kg/ngày. Thời gian 6-9 tháng tùy đối tượng."},
+{y:"single",q:"Liều dùng Isoniazid dự phòng lao:",o:["A. 10 mg/kg/24h","B. 20 mg/kg/24h","C. 5 mg/kg/24h","D. 1 mg/kg/24h"],c:2,x:"C đúng. Liều INH dự phòng: 5 mg/kg/ngày (tối đa 300 mg/ngày). Phối hợp Vitamin B6 25 mg/ngày phòng viêm thần kinh ngoại biên."},
+{y:"single",q:"Một trong những nội dung chủ yếu phòng bệnh lao hiện nay:",o:["A. Nâng cao sức đề kháng","B. Cải thiện điều kiện sống","C. Giải quyết nguồn lây","D. Điều trị kháng sinh liều cao"],c:2,x:"C đúng. GIẢI QUYẾT NGUỒN LÂY (phát hiện sớm và điều trị triệt để người mắc lao AFB+) là nội dung CHÍNH YẾU và HIỆU QUẢ NHẤT trong phòng bệnh lao."},
+{y:"multi",q:"Chống chỉ định tiêm BCG phòng lao:",o:["A. Trẻ đẻ non, thiếu tháng","B. Đang nhiễm khuẩn cấp tính","C. Nhiễm HIV có triệu chứng lâm sàng","D. Trẻ biếng ăn"],c:[0,1,2],x:"A, B, C đúng. Chống chỉ định BCG: (A) đẻ non/thiếu tháng; (B) đang nhiễm khuẩn cấp; (C) HIV có triệu chứng (BCG sống → nguy cơ BCG-osis lan tràn). Biếng ăn KHÔNG phải chống chỉ định."},
+{y:"tf",q:"Tiêm vaccine BCG đúng có tác dụng ngăn ngừa trẻ em không bị mắc lao trong cả cuộc đời.",c:false,x:"SAI. BCG chỉ tạo miễn dịch trong khoảng 10-15 NĂM và không bảo vệ hoàn toàn. BCG giảm nguy cơ lao NẶNG (kê, màng não) ở trẻ em nhưng không bảo vệ hoàn toàn khỏi lao phổi người lớn."},
+{y:"tf",q:"Trẻ xuất hiện mụn mủ tại vị trí tiêm BCG là phản ứng bình thường của cơ thể.",c:true,x:"ĐÚNG. Phản ứng bình thường sau tiêm BCG: mụn nhỏ → 3-4 tuần nổi cục → 6 tuần xuất hiện lỗ rò → 9-10 tuần hình thành sẹo tròn 5-6mm. Đây là phản ứng miễn dịch BÌNH THƯỜNG."},
+{y:"single",q:"BCG nếu tiêm tốt, đúng kỹ thuật, có tác dụng tạo miễn dịch trong bao nhiêu năm?",o:["A. 5-10 năm","B. 10-15 năm","C. 15-20 năm","D. 20-25 năm"],c:1,x:"B đúng. BCG tiêm đúng kỹ thuật tạo miễn dịch trong khoảng 10-15 NĂM. Sau đó khả năng bảo vệ giảm dần."}
+]},
+
+{t:"13. CTCLQG",q:[
+{y:"single",q:"Mục tiêu của CTCL nhằm:",o:["A. Giảm tỷ lệ mắc lao","B. Giảm tỷ lệ chết do lao","C. Giảm tỷ lệ nhiễm lao","D. Cả 3 phương án trên"],c:3,x:"D đúng. CTCLQG có 3 MỤC TIÊU: Giảm tỷ lệ NHIỄM LAO + Giảm tỷ lệ MẮC LAO + Giảm tỷ lệ CHẾT do lao."},
+{y:"single",q:"DOTS là:",o:["A. Thuốc chữa lao đặc hiệu","B. Phương pháp điều trị lao kinh điển","C. Phương pháp điều trị lao có giám sát trực tiếp bằng thuốc, có Rifampicin trong phác đồ","D. Kỹ thuật phát hiện vi khuẩn lao"],c:2,x:"C đúng. DOTS = Directly Observed Treatment Short-course = Điều trị HÓA TRỊ LIỆU NGẮN NGÀY (có Rifampicin trong phác đồ), CÓ GIÁM SÁT TRỰC TIẾP."},
+{y:"single",q:"Chức năng phát hiện và quyết định chẩn đoán lao phổi AFB(+) được thực hiện ở:",o:["A. Tuyến trung ương","B. Tuyến tỉnh","C. Tuyến huyện","D. Tuyến xã"],c:2,x:"C đúng. TUYẾN HUYỆN (Tổ chống lao huyện) chịu trách nhiệm phát hiện bằng soi đờm trực tiếp và quyết định chẩn đoán lao phổi AFB(+)."},
+{y:"single",q:"Điều trị lao với phác đồ ngắn hạn là:",o:["A. Kéo dài 6-8 tháng","B. Có Rifampicin trong phác đồ","C. Chia làm 2 giai đoạn: tấn công và duy trì","D. Cả 3 tình huống trên"],c:3,x:"D đúng. Phác đồ ngắn hạn: (A) 6-8 tháng; (B) Có Rifampicin; (C) 2 giai đoạn tấn công + duy trì. Ba điều kiện phải đồng thời."},
+{y:"single",q:"Theo dõi kết quả điều trị bằng xét nghiệm đờm ở các thời điểm:",o:["A. Liên tục hàng tháng","B. Bắt đầu và kết thúc điều trị","C. Tháng thứ 2, thứ 4, thứ 6","D. Tháng thứ 2, thứ 5, thứ 7 (hay tháng cuối phác đồ)"],c:3,x:"D đúng theo đề HMU. Thực tế theo CTCLQG: Tháng 2 + Tháng 5 + Tháng cuối phác đồ (phác đồ 6 tháng: T2+T5+T6; phác đồ 12 tháng: thêm T3, T7, T9, T11...)."},
+{y:"single",q:"Giám sát bệnh nhân điều trị lao trong chiến lược DOTS được thực hiện bởi:",o:["A. Tuyến huyện","B. Tuyến xã","C. Nhân viên y tế tại trung tâm","D. Người tình nguyện, người thân trong gia đình"],c:1,x:"B đúng. TUYẾN XÃ/PHƯỜNG (nhân viên y tế xã, cộng tác viên) thực hiện giám sát uống thuốc trực tiếp hàng ngày trong DOTS – gần nhà bệnh nhân nhất."},
+{y:"multi",q:"Mục tiêu của CTCL quốc gia Việt Nam:",o:["A. Là mục tiêu chung của CTCL toàn cầu","B. Phát hiện 70% số bệnh nhân lao hiện có","C. Phát hiện 70% số bệnh nhân lao AFB(+) mới mắc hàng năm","D. Điều trị khỏi cho 85% số bệnh nhân lao mới được phát hiện"],c:[0,2,3],x:"A, C, D đúng. (A) Mục tiêu tương đồng với toàn cầu; (C) Phát hiện ≥70% BN lao AFB(+) mới; (D) Điều trị khỏi ≥85% BN lao mới – hai chỉ tiêu cốt lõi của DOTS."},
+{y:"multi",q:"Tổ chống lao huyện có nhiệm vụ:",o:["A. Khám phát hiện lao bằng soi đờm trực tiếp","B. Giữ tất cả bệnh nhân lại điều trị","C. Gửi bệnh nhân khó chẩn đoán lên tỉnh","D. Chỉ định phác đồ và cấp phát thuốc về xã"],c:[0,2,3],x:"A, C, D đúng. Tổ chống lao huyện: (A) Phát hiện bằng soi đờm trực tiếp; (C) Gửi lên tỉnh khi khó chẩn đoán; (D) Chỉ định phác đồ + cấp thuốc. KHÔNG giữ tất cả bệnh nhân lại."},
+{y:"single",q:"Mạng lưới chống lao Việt Nam hoạt động:",o:["A. Độc lập thành một hệ thống riêng rẽ","B. Lồng ghép trong hệ thống y tế chung","C. Do hội chống lao quản lý"],c:1,x:"B đúng. Mạng lưới chống lao LỒNG GHÉP TRONG HỆ THỐNG Y TẾ CHUNG – đặc biệt ở tuyến huyện và xã càng lồng ghép nhiều hơn."},
+{y:"single",q:"CTCLQG ưu tiên phát hiện lao phổi ở những người nào?",o:["A. Ho bất kỳ","B. Ho từ 1 tuần","C. Ho khạc đờm kéo dài trên 2 tuần","D. Sốt kéo dài"],c:2,x:"C đúng. CTCLQG ưu tiên phát hiện lao ở người HO KHẠC ĐỜM KÉO DÀI TRÊN 2 TUẦN – dấu hiệu NGHI LAO quan trọng nhất, cần xét nghiệm đờm ngay."},
+{y:"single",q:"Mạng lưới chống lao Việt Nam được chia thành mấy cấp?",o:["A. 2 cấp","B. 3 cấp","C. 4 cấp","D. 5 cấp"],c:2,x:"C đúng. 4 CẤP: (1) Trung ương (BVPTW, CTCLQG); (2) Tỉnh/Thành phố; (3) Huyện/Quận (Tổ chống lao huyện); (4) Xã/Phường/Thị trấn (Trạm y tế xã)."}
+]}
+];
+
+// ══ STATE ══
+let ans={}, score=0, cur=0;
+function total(){return C.reduce((s,c)=>s+c.q.length,0)}
+function done(){return Object.keys(ans).length}
+
+// ══ TABS ══
+(function(){const el=document.getElementById('tabs');C.forEach((c,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.textContent=(i+1)+'. '+c.t.split(' ').slice(1,3).join(' ')+'…';b.onclick=()=>sw(i);el.appendChild(b)})})();
+
+// ══ RENDER ══
+function render(){
+  const m=document.getElementById('main');m.innerHTML='';
+  C.forEach((ch,ci)=>{
+    const s=document.createElement('section');s.className='ch'+(ci===cur?' on':'');s.id='s'+ci;
+    let h=`<div class="ch-h">📖 ${ch.t}</div>`;
+    ch.q.forEach((q,qi)=>{
+      const k=ci+'-'+qi,st=ans[k],done=st!==undefined;
+      const cc=done?(st.ok?'card ok':'card no'):'card';
+      h+=`<div class="${cc}" id="c${k}"><div class="qm"><div class="qn">${qi+1}</div>`;
+      if(q.y==='single') h+=`<span class="qt">Một đáp án</span>`;
+      else if(q.y==='multi') h+=`<span class="qt m">Nhiều đáp án</span>`;
+      else h+=`<span class="qt t">Đúng / Sai</span>`;
+      h+=`</div><div class="qq">${q.q}</div>`;
+      if(q.y==='single'){
+        h+=`<div class="opts">`;
+        q.o.forEach((o,oi)=>{
+          let c='ob';if(done){if(oi===q.c)c+=' C';else if(st.ch===oi)c+=' W';}
+          h+=`<button class="${c}" onclick="cs('${k}',${oi},${q.c})"${done?' disabled':''}><span class="l">${String.fromCharCode(65+oi)}.</span><span>${o}</span></button>`;
+        });
+        h+=`</div>`;
+      }else if(q.y==='multi'){
+        h+=`<div class="cw" id="cw${k}">`;
+        q.o.forEach((o,oi)=>{
+          let c='ci';if(done){c+=' D';if(q.c.includes(oi))c+=' C';else if(st.ch&&st.ch.includes(oi))c+=' W';}
+          h+=`<label class="${c}"><input type="checkbox" id="cb${k}${oi}"${done?' disabled':''}><span class="l">${String.fromCharCode(65+oi)}.</span><span>${o}</span></label>`;
+        });
+        h+=`</div>`;
+        if(!done)h+=`<button class="sbm" onclick="cm('${k}',${JSON.stringify(q.c)})">Xác nhận</button>`;
+      }else{
+        h+=`<div class="tfw">`;
+        let tc='tb',fc='tb';
+        if(done){if(q.c===true){tc+=' C';if(st.ch===false)fc+=' W';}else{fc+=' C';if(st.ch===true)tc+=' W';}}
+        h+=`<button class="${tc}" onclick="ct('${k}',true,${q.c})"${done?' disabled':''}>✅ Đúng</button>`;
+        h+=`<button class="${fc}" onclick="ct('${k}',false,${q.c})"${done?' disabled':''}>❌ Sai</button>`;
+        h+=`</div>`;
+      }
+      let fb='fb';let ft='';
+      if(done){fb+=(st.ok?' show ok':' show no');ft=(st.ok?'✅ ':'❌ ')+q.x;
+        if(!st.ok&&q.y==='single')ft+=`<br><b>ĐA đúng:</b> ${q.o[q.c]}`;
+        if(!st.ok&&q.y==='multi')ft+=`<br><b>ĐA đúng:</b> ${q.c.map(i=>'<b>'+String.fromCharCode(65+i)+'</b>').join(', ')}`;
+        if(q.y==='tf'&&!st.ok)ft+=`<br><b>ĐA đúng:</b> ${q.c?'Đúng':'Sai'}`;}
+      h+=`<div class="${fb}" id="f${k}">${ft}</div></div>`;
+    });
+    s.innerHTML=h;m.appendChild(s);
+  });upd();
+}
+function sw(ci){cur=ci;document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===ci));document.querySelectorAll('.ch').forEach((s,i)=>s.classList.toggle('on',i===ci));window.scrollTo({top:0,behavior:'smooth'})}
+
+// ══ ANSWER HANDLERS ══
+function cs(k,ch,c){if(ans[k])return;const ok=ch===c;ans[k]={ok,ch};if(ok)score++;
+  const card=document.getElementById('c'+k);card.className='card '+(ok?'ok':'no');
+  card.querySelectorAll('.ob').forEach((b,i)=>{b.disabled=true;if(i===c)b.classList.add('C');else if(i===ch&&!ok)b.classList.add('W');});
+  sfb(k,ok,null);upd();}
+
+function cm(k,c){const cw=document.getElementById('cw'+k);const ch=[];
+  cw.querySelectorAll('input').forEach((cb,i)=>{if(cb.checked)ch.push(i);});
+  const ok=JSON.stringify(ch.slice().sort()===JSON.stringify(c.slice().sort()))||JSON.stringify([...ch].sort())==JSON.stringify([...c].sort());
+  ans[k]={ok,ch};if(ok)score++;
+  const card=document.getElementById('c'+k);card.className='card '+(ok?'ok':'no');
+  cw.querySelectorAll('.ci').forEach((l,i)=>{l.classList.add('D');l.querySelector('input').disabled=true;if(c.includes(i))l.classList.add('C');else if(ch.includes(i))l.classList.add('W');});
+  const sb=card.querySelector('.sbm');if(sb)sb.disabled=true;
+  sfb(k,ok,'m',c);upd();}
+
+function ct(k,ch,c){if(ans[k])return;const ok=ch===c;ans[k]={ok,ch};if(ok)score++;
+  const card=document.getElementById('c'+k);card.className='card '+(ok?'ok':'no');
+  card.querySelectorAll('.tb').forEach(b=>{b.disabled=true;const isT=b.textContent.includes('Đúng');
+    if(c===true&&isT)b.classList.add('C');else if(c===false&&!isT)b.classList.add('C');
+    else if(ch===true&&isT&&!ok)b.classList.add('W');else if(ch===false&&!isT&&!ok)b.classList.add('W');});
+  sfb(k,ok,'t',c);upd();}
+
+function sfb(k,ok,type,c){
+  const parts=k.split('-');const q=C[+parts[0]].q[+parts[1]];
+  const f=document.getElementById('f'+k);
+  let t=(ok?'✅ ':'❌ ')+q.x;
+  if(!ok&&type==='m')t+=`<br><b>ĐA đúng:</b> ${c.map(i=>'<b>'+String.fromCharCode(65+i)+'</b>').join(', ')}`;
+  if(!ok&&type==='t')t+=`<br><b>ĐA đúng:</b> ${c?'Đúng':'Sai'}`;
+  if(!ok&&type===null)t+=`<br><b>ĐA đúng:</b> ${q.o[q.c]}`;
+  f.innerHTML=t;f.className='fb show '+(ok?'ok':'no');}
+
+function upd(){const tot=total(),d=done(),p=tot?Math.round(d/tot*100):0;
+  document.getElementById('pl').textContent=d+'/'+tot;
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('sc').textContent='Điểm: '+score+'/'+tot;}
+
+function resetAll(){if(!confirm('Làm lại từ đầu? Tất cả câu trả lời sẽ bị xóa.'))return;ans={};score=0;cur=0;render();document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===0));window.scrollTo({top:0,behavior:'smooth'});}
+
+function showRes(){const tot=total(),d=done(),p=d?Math.round(score/d*100):0;
+  let e='🏆',t='Xuất sắc!';if(p<50){e='📚';t='Cần ôn thêm!';}else if(p<70){e='🙂';t='Đạt yêu cầu!';}else if(p<90){e='👍';t='Tốt!';}
+  document.getElementById('re').textContent=e;document.getElementById('rt').textContent=t;
+  document.getElementById('rd').innerHTML=`Đã làm: <b>${d}/${tot}</b> câu<br>Đúng: <b>${score}</b> &nbsp;|&nbsp; Sai: <b>${d-score}</b><br>Tỷ lệ đúng: <b>${p}%</b>`;
+  document.getElementById('ov').classList.add('open');}
+
+
+// ── Extra Chapters ──
+// ═══════════════════════════════════════════════════════
+//  ADDITIONAL CHAPTERS – Lao HIV, Điều trị chi tiết, Lao trẻ em
+// ═══════════════════════════════════════════════════════
+const EXTRA_CHAPTERS = [
+{
+  t:"Lao & HIV/AIDS – Nâng Cao",
+  q:[
+    {y:"single",q:"So với người không nhiễm HIV, người nhiễm HIV có nguy cơ bị bệnh lao gấp bao nhiêu lần?",
+     o:["A. 1-9 lần","B. 10-30 lần","C. 31-40 lần","D. 41-50 lần"],
+     c:1,
+     x:"Người nhiễm HIV có nguy cơ mắc lao gấp 10–30 lần so với người không nhiễm HIV, vì HIV phá hủy tế bào TCD4 là tế bào chủ chốt trong đáp ứng miễn dịch chống lao."},
+
+    {y:"single",q:"HIV nhân lên nhanh hơn do vi khuẩn lao phá hủy tổ chức giải phóng ra chất gì?",
+     o:["A. TNF alpha","B. TNF beta","C. IL-4","D. IL-6"],
+     c:0,
+     x:"Vi khuẩn lao kích thích đại thực bào tiết TNF-alpha (Tumor Necrosis Factor alpha), chất này kích hoạt phiên mã gen HIV trong đại thực bào → HIV nhân lên nhanh hơn."},
+
+    {y:"single",q:"Ở giai đoạn SỚM của nhiễm HIV, người bị bệnh lao có triệu chứng như thế nào?",
+     o:["A. Không giống người không nhiễm HIV","B. Giống người không nhiễm HIV","C. Lẫn lộn với triệu chứng bệnh cơ hội khác","D. Giống người nhiễm khuẩn khác"],
+     c:1,
+     x:"Ở giai đoạn SỚM nhiễm HIV (CD4 còn cao), biểu hiện bệnh lao GIỐNG người không nhiễm HIV vì miễn dịch còn tương đối tốt."},
+
+    {y:"single",q:"Ở giai đoạn MUỘN của nhiễm HIV, người bị bệnh lao có triệu chứng như thế nào?",
+     o:["A. Giống người không nhiễm HIV","B. Điển hình với tổn thương hang","C. Lẫn lộn với triệu chứng bệnh cơ hội khác, ít tạo hang","D. Rất điển hình, dễ chẩn đoán"],
+     c:2,
+     x:"Giai đoạn MUỘN nhiễm HIV (CD4 thấp): triệu chứng lao không điển hình, lẫn lộn với bệnh cơ hội khác. Xquang ít hang, tổn thương thâm nhiễm không điển hình, AFB thường âm tính."},
+
+    {y:"single",q:"Theo WHO, nếu nhiễm HIV(+) mà mắc bệnh lao CƠ QUAN NÀO thì được định nghĩa là AIDS?",
+     o:["A. Lao phổi và lao màng phổi","B. Lao màng phổi và lao màng bụng","C. Lao màng não và lao kê","D. Lao bất kỳ cơ quan nào"],
+     c:3,
+     x:"Theo định nghĩa của WHO (1997): người nhiễm HIV(+) mà mắc bệnh lao BẤT KỲ CƠ QUAN NÀO thì được định nghĩa là AIDS – vì lao là bệnh nhiễm trùng cơ hội xác định AIDS."},
+
+    {y:"single",q:"Nguyên nhân HAY GẶP NHẤT gây chết ở bệnh nhân HIV là?",
+     o:["A. Bệnh lao","B. Nấm phổi Aspergillus","C. Toxoplasma","D. Viêm phổi PCP"],
+     c:0,
+     x:"BỆNH LAO là nguyên nhân gây tử vong hàng đầu ở bệnh nhân HIV trên toàn cầu, chiếm khoảng 1/3 số ca tử vong liên quan HIV."},
+
+    {y:"single",q:"Người nhiễm HIV bị lao hạch thường có đặc điểm gì?",
+     o:["A. Viêm nhóm hạch cổ","B. Viêm nhóm hạch thượng đòn","C. Viêm nhóm hạch bẹn","D. Viêm hạch toàn thân (nhiều nhóm hạch)"],
+     c:3,
+     x:"Người nhiễm HIV bị lao hạch thường biểu hiện HẠT LAO TOÀN THÂN – nhiều nhóm hạch ở nhiều vị trí (cổ, nách, bẹn, ổ bụng) do vi khuẩn lan tràn theo đường máu trong bối cảnh suy giảm miễn dịch nặng."},
+
+    {y:"single",q:"Dạng tổn thương Xquang HAY GẶP Ở bệnh nhân lao phổi đồng nhiễm HIV là?",
+     o:["A. Tổn thương hang điển hình","B. Thâm nhiễm đỉnh và dưới đòn","C. U lao","D. Thâm nhiễm, nốt, ÍT TẠO HANG"],
+     c:3,
+     x:"Lao phổi/HIV: Xquang ĐẶC TRƯNG là thâm nhiễm, nốt, ÍT TẠO HANG (vì miễn dịch suy giảm không tạo được phản ứng tế bào đặc hiệu tạo hang). Tổn thương hay ở thùy giữa và dưới hơn."},
+
+    {y:"single",q:"Người nhiễm HIV bị lao kê: kết quả cấy máu tìm vi khuẩn lao?",
+     o:["A. Cấy máu mọc với tỷ lệ thấp","B. Cấy máu mọc với tỷ lệ CAO","C. Cấy nước tiểu mọc tỷ lệ cao","D. Cấy đờm mọc tỷ lệ thấp"],
+     c:1,
+     x:"Người nhiễm HIV bị lao kê: vi khuẩn lan tràn theo đường máu → CẤY MÁU có tỷ lệ dương tính CAO (khác với lao kê ở người không nhiễm HIV). Đây là đặc điểm đặc trưng."},
+
+    {y:"single",q:"Bệnh nhân lao phổi đồng nhiễm HIV giai đoạn muộn thường có biểu hiện gì?",
+     o:["A. AFB(+) nhiều, tổn thương hang điển hình","B. AFB(-) và tổn thương thâm nhiễm không hang","C. Sốt cao liên tục, ho ra máu nhiều","D. Đáp ứng tốt với điều trị lao thông thường"],
+     c:1,
+     x:"Giai đoạn muộn HIV: BÁC (B) – Thường AFB(-) và tổn thương thâm nhiễm KHÔNG HANG vì miễn dịch suy kiệt không đủ sức tạo phản ứng viêm đặc hiệu."},
+
+    {y:"tf",q:"Thiacetazon hay dùng để điều trị lao phổi đồng nhiễm HIV.",
+     c:false,
+     x:"SAI. THIACETAZON KHÔNG DÙNG cho người lao/HIV vì tăng nguy cơ phản ứng da nghiêm trọng (Stevens-Johnson syndrome) rất nguy hiểm đến tính mạng. Đây là chống chỉ định tuyệt đối."},
+
+    {y:"tf",q:"Streptomycin ít dùng để điều trị lao phổi đồng nhiễm HIV.",
+     c:true,
+     x:"ĐÚNG. Streptomycin ÍT DÙNG ở bệnh nhân HIV vì: (1) Tiêm bắp → nguy cơ lây HIV qua kim tiêm; (2) Nguy cơ phản ứng thuốc nặng hơn ở người HIV. Ưu tiên phác đồ uống."},
+
+    {y:"tf",q:"Nhiễm HIV làm cho bệnh lao dễ phát sinh trực khuẩn kháng thuốc.",
+     c:true,
+     x:"ĐÚNG. HIV làm tăng nguy cơ kháng thuốc vì: (1) BN khó tuân thủ điều trị; (2) Tương tác thuốc ARV-lao ảnh hưởng nồng độ thuốc; (3) Bệnh nặng hơn, phức tạp hơn."},
+
+    {y:"tf",q:"Nhiễm HIV làm cho triệu chứng bệnh lao rầm rộ.",
+     c:false,
+     x:"SAI. HIV làm cho triệu chứng bệnh lao ÍT ĐIỂN HÌNH, không rầm rộ, mờ nhạt hơn. Đặc biệt giai đoạn AIDS: ít sốt, AFB thường âm, ít hang → khó chẩn đoán hơn."},
+
+    {y:"single",q:"Phác đồ điều trị lao phổi MỚI PHÁT HIỆN ở người nhiễm HIV/AIDS theo CTCLQG Việt Nam là?",
+     o:["A. 2RHZE/6HE","B. 2SRHZE/1RHZE/5R3H3E3","C. 2SRHZE/6HE","D. 2SRHZE/6R3H3E3"],
+     c:0,
+     x:"Phác đồ điều trị lao mới ở người HIV/AIDS: 2RHZE/6HE (phác đồ 1) – GIỐNG người không nhiễm HIV. Tất cả thuốc chống lao đều có tác dụng tốt ở người HIV(+), kể cả Streptomycin."}
+  ]
+},
+{
+  t:"Điều Trị Lao – Nâng Cao & Tình Huống Lâm Sàng",
+  q:[
+    {y:"single",q:"Nhóm vi khuẩn lao nào PHÁT TRIỂN MẠNH, nằm NGOÀI TẾ BÀO ở vách hang lao, dễ bị tiêu diệt nhất?",
+     o:["A. Nhóm D (thể ngủ trong xơ vôi)","B. Nhóm C (trong đại thực bào, pH acid)","C. Nhóm A (ngoài tế bào, đủ oxy, pH kiềm)","D. Nhóm B (từng đợt ngắn, pH acid thấp)"],
+     c:2,
+     x:"NHÓM A: vi khuẩn phát triển mạnh ngoài tế bào ở vách hang lao, có đủ oxy, pH kiềm – DỄ BỊ TIÊU DIỆT NHẤT bởi các thuốc lao, đặc biệt là Isoniazid và Rifampicin."},
+
+    {y:"single",q:"Thuốc nào có tác dụng TỐT NHẤT với vi khuẩn lao TRONG TẾ BÀO (đại thực bào)?",
+     o:["A. Rifampicin","B. Isoniazid","C. Pyrazinamid","D. Ethambutol"],
+     c:2,
+     x:"PYRAZINAMID có tác dụng tốt nhất với vi khuẩn LAO TRONG TẾ BÀO (đại thực bào) vì hoạt tính trong môi trường acid, tiêu diệt vi khuẩn 'dai dẳng' nội bào mà các thuốc khác khó tiếp cận."},
+
+    {y:"single",q:"Cơ chế tác dụng của FLUOROQUINOLONE trên vi khuẩn lao là?",
+     o:["A. Ức chế RNA-polymerase","B. Ức chế tổng hợp protein","C. Ức chế tiểu phần A của DNA gyrase (topoisomerase)","D. Phá hủy màng tế bào vi khuẩn"],
+     c:2,
+     x:"Fluoroquinolone (Levofloxacin, Moxifloxacin) ức chế TIỂU PHẦN A của DNA GYRASE (topoisomerase) – enzym quan trọng trong sao chép DNA của vi khuẩn lao. Đây là cơ chế đặc trưng của nhóm này."},
+
+    {y:"single",q:"Thuốc nào có tác dụng ức chế tiểu phần A của DNA gyrase?",
+     o:["A. Rifampicin và Isoniazid","B. Pyrazinamid","C. Ethambutol","D. Nhóm Fluoroquinolone"],
+     c:3,
+     x:"NHÓM FLUOROQUINOLONE (Levofloxacin/Moxifloxacin) ức chế DNA gyrase. Đây là cơ chế khác biệt với thuốc lao hàng một (R ức chế RNA polymerase, H ức chế màng tế bào, S ức chế ribosome)."},
+
+    {y:"single",q:"Các thuốc chống lao khi uống muốn đạt được NỒNG ĐỘ ĐỈNH trong huyết thanh cần được uống lúc nào?",
+     o:["A. Ngay trước bữa ăn","B. Trong bữa ăn","C. Ngay sau bữa ăn","D. Cách xa bữa ăn (trước hoặc sau bữa ăn 2 giờ)"],
+     c:3,
+     x:"Thuốc lao cần uống CÁCH XA BỮA ĂN (tốt nhất lúc đói, trước bữa ăn 1-2 giờ hoặc sau bữa ăn 2 giờ) để hấp thu tốt nhất và đạt đỉnh nồng độ. Thức ăn làm giảm hấp thu đặc biệt là Rifampicin."},
+
+    {y:"single",q:"Bệnh nhân nữ 28 tuổi đang mang thai 24 tuần, được chẩn đoán lao màng phổi. Phác đồ điều trị lao NÊN SỬ DỤNG là?",
+     o:["A. 2SHRZ/6HE (có Streptomycin)","B. 2HRZ/4RH (không Streptomycin, không Ethambutol dài)","C. 2RHZE/6RH","D. 2HRE/4RH"],
+     c:1,
+     x:"Phụ nữ có thai: KHÔNG DÙNG STREPTOMYCIN (gây điếc bẩm sinh thai nhi). Phác đồ an toàn nhất: 2HRZ/4RH (Rifampicin, Isoniazid, Pyrazinamid – đều an toàn cho thai). Theo dõi chức năng gan."},
+
+    {y:"single",q:"Bệnh nhân nam 48 tuổi, viêm gan B với ALT 225 U/L, AST 239 U/L, được chẩn đoán lao hạch. Thuốc nào KHÔNG nên sử dụng?",
+     o:["A. Rifampicin, Isoniazid, Ethambutol","B. Isoniazid, Pyrazinamid, Rifampicin","C. Streptomycin, Ethambutol","D. Streptomycin, Pyrazinamid"],
+     c:1,
+     x:"Men gan tăng cao (ALT, AST >5 lần bình thường) → KHÔNG dùng các thuốc gây độc gan NẶNG: Isoniazid + Pyrazinamid + Rifampicin (đặc biệt PZA). Cần dùng phác đồ thay thế không có PZA khi men gan tăng cao."},
+
+    {y:"single",q:"Bệnh nhân lao màng tim đồng nhiễm HIV (50kg). Số viên Prednisolone 5mg/viên trong những ngày đầu là bao nhiêu?",
+     o:["A. 5 viên/ngày","B. 7 viên/ngày","C. 10 viên/ngày","D. 12 viên/ngày"],
+     c:2,
+     x:"Prednisolone liều 1mg/kg/ngày × 50kg = 50mg/ngày ÷ 5mg/viên = 10 viên/ngày. Corticoid chỉ định trong lao màng tim để giảm viêm và ngăn dày dính màng tim."},
+
+    {y:"single",q:"Bệnh nhân (30kg) được chẩn đoán lao phổi, dùng viên kết hợp Tuberzid 625mg (RHZ). Số viên trong 2 tháng tấn công là?",
+     o:["A. 0,5 viên/ngày","B. 1 viên/ngày","C. 2,5 viên/ngày","D. 3 viên/ngày"],
+     c:2,
+     x:"PZA liều: 30mg/kg/ngày × 30kg = 900mg. Tuberzid 625mg chứa Z=400mg (và R=150mg, H=75mg). 900 ÷ 400 ≈ 2,25 → làm tròn 2,5 viên/ngày. Hoặc theo cân nặng 30kg nằm ở nhóm dùng 2,5 viên theo bảng liều."},
+
+    {y:"single",q:"Tổng thời gian điều trị lao KHÁNG ĐA THUỐC (MDR-TB): tính từ lúc nào?",
+     o:["A. Từ ngày bắt đầu dùng thuốc","B. Từ lúc chẩn đoán xác định","C. Từ lúc nuôi cấy đờm ÂM HÓA","D. Từ lúc hết triệu chứng lâm sàng"],
+     c:2,
+     x:"Tổng thời gian điều trị MDR-TB: tối thiểu 18-20 tháng kể từ lúc NUÔI CẤY ĐỜM ÂM HÓA (không phải từ ngày bắt đầu uống thuốc). Giai đoạn tấn công: tối thiểu 6 tháng + ít nhất 4 tháng sau khi cấy âm."},
+
+    {y:"tf",q:"DOTS có nghĩa là điều trị hóa trị liệu DÀI NGÀY có kiểm soát trực tiếp.",
+     c:false,
+     x:"SAI. DOTS = Directly Observed Treatment SHORT-COURSE = điều trị HÓA TRỊ LIỆU NGẮN NGÀY (6-8 tháng, có Rifampicin), có kiểm soát trực tiếp. Trước đây điều trị 18-24 tháng được gọi là 'dài ngày'."},
+
+    {y:"tf",q:"Nếu người mẹ bị lao thì KHÔNG nên cho trẻ bú mẹ vì có thể lây lao qua đường sữa mẹ.",
+     c:false,
+     x:"SAI. VI KHUẨN LAO KHÔNG LÂY QUA SỮA MẸ (trừ khi mẹ bị lao vú). Người mẹ lao VẪNTHO CHO BÚ nhưng cần đeo khẩu trang khi tiếp xúc, tiêm BCG cho trẻ sớm, và theo dõi trẻ."},
+
+    {y:"tf",q:"Tổng thời gian điều trị lao kháng đa thuốc tối thiểu 12 tháng kể từ lúc nuôi cấy đờm âm hóa.",
+     c:false,
+     x:"SAI. Theo WHO hiện hành: tổng thời gian ≥ 18-20 THÁNG kể từ cấy âm. Phác đồ ngắn hạn BPaL (Bedaquiline-Pretomanid-Linezolid) 6 tháng mới được phê duyệt nhưng chưa phổ biến tại Việt Nam."},
+
+    {y:"single",q:"Bệnh nhân nam 32 tuổi (50kg) lao màng tim/HIV, pyrazinamid 0.5g/viên, số viên trong 2 tháng tấn công?",
+     o:["A. 2 viên/ngày","B. 3 viên/ngày","C. 4 viên/ngày","D. 5 viên/ngày"],
+     c:1,
+     x:"PZA liều: 25-30mg/kg × 50kg = 1250-1500mg. Làm tròn thực tế: 1500mg ÷ 500mg/viên = 3 viên/ngày. Theo bảng liều CTCLQG: 50kg → 3 viên × 500mg = 1500mg/ngày."},
+
+    {y:"single",q:"Cơ sở điều trị bệnh lao bằng thuốc bao gồm những cơ sở nào?",
+     o:["A. Cơ sở vi khuẩn học và dược lý","B. Cơ sở dược lý và hóa học","C. Cơ sở vi khuẩn học, dược lý và hóa học","D. Cơ sở vi khuẩn học và hóa học"],
+     c:0,
+     x:"Cơ sở điều trị lao gồm 2 cơ sở: (1) CƠ SỞ VI KHUẨN HỌC: hiểu đặc điểm 4 nhóm vi khuẩn, chu kỳ sống → nguyên tắc phối hợp; (2) CƠ SỞ DƯỢC LÝ: nồng độ thuốc, thời gian tiềm tàng, cơ chế tác dụng → liều và cách dùng."}
+  ]
+},
+{
+  t:"Lao Trẻ Em – Nâng Cao",
+  q:[
+    {y:"single",q:"Thể bệnh lao hay gặp NHẤT ở trẻ em Việt Nam là?",
+     o:["A. Lao sơ nhiễm","B. Lao màng não","C. Lao màng phổi","D. Lao phổi sau sơ nhiễm"],
+     c:0,
+     x:"LAO SƠ NHIỄM là thể hay gặp nhất ở trẻ em Việt Nam (nước có tỷ lệ lao cao). Trẻ em tiếp xúc nguồn lây sẽ mắc lao sơ nhiễm, đặc biệt nhóm 1-5 tuổi."},
+
+    {y:"single",q:"Yếu tố thuận lợi QUAN TRỌNG NHẤT khiến trẻ mắc lao sơ nhiễm là?",
+     o:["A. Trẻ không được tiêm BCG","B. Tiếp xúc với nguồn lây (đặc biệt AFB+)","C. Suy dinh dưỡng, còi xương","D. Suy giảm miễn dịch"],
+     c:1,
+     x:"TIẾP XÚC VỚI NGUỒN LÂY (người bệnh lao phổi AFB+ trong gia đình) là yếu tố thuận lợi QUAN TRỌNG NHẤT. Trẻ tiếp xúc nguồn lây AFB(+) có nguy cơ mắc cao gấp 10 lần trẻ không tiếp xúc."},
+
+    {y:"single",q:"Một trường hợp lao phổi AFB(+) 1 năm có thể gây nhiễm lao cho bao nhiêu người và có bao nhiêu người trở thành bệnh?",
+     o:["A. 30 người nhiễm và 4 người bệnh","B. 20 người nhiễm và 2 người bệnh","C. 40 người nhiễm và 5 người bệnh","D. 50 người nhiễm và 6 người bệnh"],
+     c:1,
+     x:"1 nguồn lây AFB(+) 1 năm → lây nhiễm cho khoảng 20 người, trong đó khoảng 2 người (5-10%) chuyển thành bệnh lao hoạt động. Đây là cơ sở để hiểu tầm quan trọng của việc phát hiện và điều trị sớm nguồn lây."},
+
+    {y:"single",q:"Ở trẻ BÌNH THƯỜNG (chưa tiêm BCG), phản ứng Mantoux dương tính khi đường kính cục sẩn:",
+     o:["A. > 5 mm","B. > 10 mm","C. > 15 mm","D. < 15 mm"],
+     c:1,
+     x:"Trẻ chưa tiêm BCG, bình thường: Mantoux ≥ 10 mm = dương tính. Trẻ đã tiêm BCG hoặc suy dinh dưỡng nặng: cần ≥ 15 mm để có giá trị chẩn đoán. Người HIV(+): ≥ 5 mm."},
+
+    {y:"single",q:"Trẻ đã tiêm BCG vaccine, phản ứng Mantoux có ý nghĩa chẩn đoán khi đường kính:",
+     o:["A. > 5 mm","B. > 10 mm","C. > 15 mm","D. > 20 mm"],
+     c:2,
+     x:"Trẻ ĐÃ TIÊM BCG: Mantoux > 15 mm mới có ý nghĩa chẩn đoán lao thực sự (vì BCG bản thân cũng gây phản ứng Mantoux dương tính 5-15 mm). Điều này tránh chẩn đoán nhầm."},
+
+    {y:"single",q:"Điều trị DỰ PHÒNG lao trẻ em theo CTCLQG Việt Nam dùng Isoniazid trong bao lâu?",
+     o:["A. 3 tháng","B. 6 tháng","C. 9 tháng","D. 12 tháng"],
+     c:1,
+     x:"Dự phòng lao trẻ em: Isoniazid 5mg/kg/ngày × 6 THÁNG (theo CTCLQG Việt Nam). Chỉ định: trẻ dưới 5 tuổi tiếp xúc hộ gia đình với lao phổi AFB(+) và trẻ HIV không mắc lao hoạt động."},
+
+    {y:"single",q:"Lao sơ nhiễm CHỈ CHUYỂN PHẢN ỨNG Mantoux (+), không có dấu hiệu lâm sàng/Xquang: điều trị?",
+     o:["A. Isoniazid 5mg/kg × 3 tháng","B. Isoniazid 5mg/kg × 6 tháng","C. Isoniazid 5mg/kg × 9 tháng","D. Isoniazid 5mg/kg × 12 tháng"],
+     c:3,
+     x:"Lao sơ nhiễm chỉ có chuyển phản ứng Mantoux (+), không triệu chứng, không tổn thương Xquang → điều trị dự phòng: Isoniazid 5mg/kg × 12 THÁNG. Đây là điều trị lao tiềm ẩn theo chương trình."},
+
+    {y:"single",q:"Nhóm hạch nào hay bị tổn thương nhất trong lao sơ nhiễm phổi?",
+     o:["A. Nhóm I (cạnh khí quản phải)","B. Nhóm II (cạnh khí quản trái)","C. Nhóm I (hạch rốn phổi phải và cạnh khí quản)","D. Nhóm IV và V (liên phế quản)"],
+     c:2,
+     x:"Nhóm I (hạch rốn phổi phải và cạnh khí quản bên phải) là NHÓM HAY GẶP NHẤT trong lao sơ nhiễm phổi. Điều này liên quan đến cấu trúc bạch mạch phổi đổ về phía phải nhiều hơn."},
+
+    {y:"single",q:"Biến chứng nào HAY GẶP NHẤT của lao sơ nhiễm trẻ em nếu không điều trị kịp thời?",
+     o:["A. Xẹp phổi, lao hang sơ nhiễm, lao kê","B. Viêm phổi do bội nhiễm","C. Ho ra máu","D. Tràn khí màng phổi"],
+     c:0,
+     x:"Biến chứng lao sơ nhiễm KHÔNG điều trị kịp thời: (A) XẸP PHỔI (hạch chèn ép phế quản); LAO HANG SƠ NHIỄM (ổ loét nhuyễn hóa tạo hang); LAO KÊ (vi khuẩn lan theo đường máu). Ba biến chứng này là đặc trưng."},
+
+    {y:"single",q:"Lao sơ nhiễm có ĐỦ DẤU HIỆU lâm sàng + Xquang + chuyển phản ứng Mantoux: điều trị phác đồ?",
+     o:["A. 2SRHZ/6HE","B. 2RHZ/4RH","C. 2SRHZ/4RH","D. 2SRHZE/1RHZE/5R3H3E3"],
+     c:1,
+     x:"Lao sơ nhiễm có đủ dấu hiệu (lâm sàng + Xquang + Mantoux chuyển) → điều trị phác đồ A2: 2RHZ/4RH (dành cho lao trẻ em không kháng thuốc). Không cần Streptomycin ở lao sơ nhiễm điển hình."},
+
+    {y:"multi",q:"Chẩn đoán bệnh lao ở trẻ em gặp nhiều khó khăn do: (Chọn tất cả đúng)",
+     o:["A. Tỷ lệ tìm AFB trong đờm rất thấp (<5% soi trực tiếp)","B. Triệu chứng không đặc hiệu","C. Khó lấy bệnh phẩm đờm ở trẻ nhỏ","D. Tất cả các lý do trên"],
+     c:[0,1,2,3],
+     x:"Tất cả các lý do đều đúng: (A) AFB rất thấp (soi trực tiếp <5%, nuôi cấy/Xpert ~30-35%); (B) Triệu chứng như sốt, ho không đặc hiệu; (C) Trẻ nhỏ không khạc được đờm → phải lấy dịch dạ dày. Đây là thách thức chính trong lao trẻ em."},
+
+    {y:"tf",q:"Trẻ bị lao màng phổi, nên chọc hút đến khi hết dịch và dùng kết hợp với thuốc lao.",
+     c:false,
+     x:"SAI. Điều trị lao màng phổi trẻ em: KHÔNG CẦN hút đến khi hết dịch. Hút sớm 1-2 lần mỗi lần không quá 1000ml để giảm triệu chứng + thuốc lao + corticoid. Trẻ em có khả năng hấp thu dịch tốt khi điều trị thuốc."},
+
+    {y:"tf",q:"Trẻ em bị lao màng não ít khi kết hợp với lao não.",
+     c:false,
+     x:"SAI. Lao màng não ở trẻ em THƯỜNG CÓ KẾT HỢP với lao não (u lao não), lao kê phổi, và các thể lao ngoài phổi khác do vi khuẩn lan theo đường máu ở trẻ nhỏ có miễn dịch yếu."},
+
+    {y:"tf",q:"Ở trẻ nhỏ, lao kê có thể xảy ra ngay sau khi sinh (lao bẩm sinh).",
+     c:true,
+     x:"ĐÚNG. Lao bẩm sinh xảy ra khi mẹ bị lao kê hoặc lao nội mạc tử cung. Vi khuẩn xâm nhập thai nhi qua tĩnh mạch rốn hoặc qua nước ối lúc chuyển dạ. Trẻ có biểu hiện nhiễm trùng huyết 2-9 tuần sau sinh."},
+
+    {y:"tf",q:"Điều trị lao màng phổi ở trẻ em giống người lớn, khác là việc chọc hút dẫn lưu không cần triệt để vì trẻ có khả năng hấp thu dịch rất tốt.",
+     c:true,
+     x:"ĐÚNG. Lao màng phổi trẻ em: điều trị thuốc giống người lớn (phác đồ A2 hoặc B2), nhưng KHÔNG CẦN chọc hút triệt để vì trẻ em hấp thu dịch tốt hơn khi điều trị thuốc đúng cách. Chỉ cần hút nếu dịch gây khó thở nhiều."}
+  ]
+}
+];
+
+
+
+// Merge extra chapters
+C.push(...EXTRA_CHAPTERS);
+
+// Init
+render();
+</script>
+</body>
+</html>
